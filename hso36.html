@@ -1,0 +1,3922 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>فلسفة | منصة للحوار الفكري</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+    <style>
+        /* CSS Reset متقدم مع تحسينات */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        :root {
+            --primary-color: #3a506b;
+            --primary-light: #4d6b8a;
+            --primary-dark: #2a3a4d;
+            --secondary-color: #5bc0be;
+            --secondary-light: #7be0de;
+            --secondary-dark: #3ba0a0;
+            --accent-color: #f8f32b;
+            --accent-light: #ffff5e;
+            --accent-dark: #d0d000;
+            --dark-color: #1c2541;
+            --darker-color: #0f1424;
+            --light-color: #f8f9fa;
+            --lighter-color: #ffffff;
+            --text-color: #2d3748;
+            --text-light: #f8f9fa;
+            --text-lighter: #ffffff;
+            --text-dark: #1a202c;
+            --gray-light: #edf2f7;
+            --gray-medium: #e2e8f0;
+            --gray-dark: #a0aec0;
+            --success-color: #48bb78;
+            --warning-color: #ed8936;
+            --danger-color: #f56565;
+            --info-color: #4299e1;
+            
+            --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.1);
+            --shadow-md: 0 4px 6px rgba(0, 0, 0, 0.1);
+            --shadow-lg: 0 10px 15px rgba(0, 0, 0, 0.1);
+            --shadow-xl: 0 20px 25px rgba(0, 0, 0, 0.1);
+            --shadow-2xl: 0 25px 50px rgba(0, 0, 0, 0.25);
+            --shadow-inner: inset 0 2px 4px rgba(0, 0, 0, 0.06);
+            --shadow-outline: 0 0 0 3px rgba(66, 153, 225, 0.5);
+            
+            --transition-fast: all 0.15s ease;
+            --transition-normal: all 0.3s ease;
+            --transition-slow: all 0.5s ease;
+            --transition-bounce: all 0.5s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+            
+            --border-radius-sm: 4px;
+            --border-radius-md: 8px;
+            --border-radius-lg: 12px;
+            --border-radius-xl: 16px;
+            --border-radius-full: 9999px;
+            
+            --gradient-primary: linear-gradient(135deg, var(--primary-color), var(--dark-color));
+            --gradient-accent: linear-gradient(135deg, var(--accent-color), var(--secondary-color));
+            --gradient-rainbow: linear-gradient(135deg, #ff9a9e 0%, #fad0c4 50%, #fbc2eb 100%);
+            --gradient-dark: linear-gradient(135deg, var(--dark-color), var(--darker-color));
+            
+            --max-width: 1200px;
+            --header-height: 80px;
+            --footer-height: 300px;
+        }
+
+        body {
+            font-family: 'Tajawal', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--light-color);
+            color: var(--text-color);
+            line-height: 1.7;
+            overflow-x: hidden;
+            position: relative;
+            min-height: 100vh;
+            padding-top: var(--header-height);
+            background-image: radial-gradient(circle at 10% 20%, rgba(248, 243, 43, 0.05) 0%, rgba(248, 243, 43, 0.05) 90%);
+        }
+
+        /* تحسينات جديدة للرأس */
+        header {
+            background: var(--gradient-primary);
+            color: var(--text-light);
+            padding: 0 2rem;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            box-shadow: var(--shadow-lg);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            height: var(--header-height);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            transform-style: preserve-3d;
+            perspective: 1000px;
+            transition: var(--transition-normal);
+        }
+
+        header.scrolled {
+            height: 70px;
+            background: rgba(28, 37, 65, 0.95);
+            box-shadow: var(--shadow-xl);
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            transform-style: preserve-3d;
+            cursor: pointer;
+        }
+
+        .logo i {
+            font-size: 2.2rem;
+            color: var(--accent-color);
+            text-shadow: 0 0 10px rgba(248, 243, 43, 0.5);
+            transition: var(--transition-normal);
+        }
+
+        .logo:hover i {
+            transform: rotate(15deg) scale(1.1);
+            text-shadow: 0 0 20px rgba(248, 243, 43, 0.8);
+        }
+
+        .logo h1 {
+            font-size: 1.8rem;
+            font-weight: 700;
+            background: linear-gradient(to right, var(--accent-color), var(--secondary-light));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            letter-spacing: -0.5px;
+            position: relative;
+        }
+
+        .logo h1::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            right: 0;
+            width: 100%;
+            height: 3px;
+            background: var(--gradient-accent);
+            border-radius: 3px;
+            transform: scaleX(0);
+            transform-origin: right;
+            transition: var(--transition-bounce);
+        }
+
+        .logo:hover h1::after {
+            transform: scaleX(1);
+            transform-origin: left;
+        }
+
+        /* تحسينات جديدة لقائمة التنقل */
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 1.5rem;
+        }
+
+        nav a {
+            color: var(--text-light);
+            text-decoration: none;
+            font-weight: 500;
+            transition: var(--transition-fast);
+            padding: 0.5rem 1rem;
+            border-radius: var(--border-radius-md);
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        nav a i {
+            font-size: 0.9rem;
+        }
+
+        nav a::before {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            right: 0;
+            width: 100%;
+            height: 2px;
+            background: var(--accent-color);
+            transform: translateX(101%);
+            transition: var(--transition-normal);
+        }
+
+        nav a:hover::before {
+            transform: translateX(0);
+        }
+
+        nav a:hover {
+            color: var(--accent-light);
+            background: rgba(255, 255, 255, 0.1);
+        }
+
+        nav a.active {
+            background: rgba(255, 255, 255, 0.2);
+            color: var(--accent-color);
+        }
+
+        .auth-buttons {
+            display: flex;
+            gap: 1rem;
+        }
+
+        /* تحسينات جديدة للأزرار */
+        .btn {
+            padding: 0.7rem 1.5rem;
+            border: none;
+            border-radius: var(--border-radius-md);
+            cursor: pointer;
+            font-weight: 600;
+            transition: var(--transition-bounce);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+            transform-style: preserve-3d;
+            box-shadow: var(--shadow-sm);
+            gap: 0.5rem;
+        }
+
+        .btn::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(rgba(255, 255, 255, 0.3), transparent);
+            transform: translateY(-100%);
+            transition: var(--transition-normal);
+        }
+
+        .btn:hover::after {
+            transform: translateY(0);
+        }
+
+        .btn:active {
+            transform: scale(0.95);
+        }
+
+        .btn-primary {
+            background-color: var(--accent-color);
+            color: var(--dark-color);
+            box-shadow: 0 4px 15px rgba(248, 243, 43, 0.4);
+        }
+
+        .btn-primary:hover {
+            background-color: var(--accent-light);
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(248, 243, 43, 0.5);
+        }
+
+        .btn-primary:active {
+            box-shadow: 0 2px 10px rgba(248, 243, 43, 0.6);
+        }
+
+        .btn-outline {
+            background-color: transparent;
+            border: 2px solid var(--accent-color);
+            color: var(--accent-color);
+        }
+
+        .btn-outline:hover {
+            background-color: var(--accent-color);
+            color: var(--dark-color);
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(248, 243, 43, 0.3);
+        }
+
+        .btn-block {
+            display: block;
+            width: 100%;
+        }
+
+        .btn-sm {
+            padding: 0.5rem 1rem;
+            font-size: 0.9rem;
+        }
+
+        .btn-lg {
+            padding: 1rem 2rem;
+            font-size: 1.1rem;
+        }
+
+        /* تأثيرات النص */
+        .text-gradient {
+            background: var(--gradient-accent);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            background-size: 200% 200%;
+            animation: gradientText 5s ease infinite;
+        }
+
+        @keyframes gradientText {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        /* المحتوى الرئيسي */
+        main {
+            padding: 2rem;
+            min-height: calc(100vh - var(--header-height) - var(--footer-height));
+            position: relative;
+            overflow: hidden;
+            max-width: var(--max-width);
+            margin: 0 auto;
+        }
+
+        /* قسم البطل - تحسينات جديدة */
+        .hero {
+            background: url('https://images.unsplash.com/photo-1451187580459-43490279c0fa?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2072&q=80') no-repeat center center/cover;
+            height: 70vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            position: relative;
+            border-radius: var(--border-radius-xl);
+            margin-bottom: 4rem;
+            overflow: hidden;
+            transform-style: preserve-3d;
+            perspective: 1000px;
+            box-shadow: var(--shadow-2xl);
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, rgba(28, 37, 65, 0.8), rgba(58, 80, 107, 0.9));
+        }
+
+        .hero::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 100px;
+            background: linear-gradient(to top, var(--light-color), transparent);
+            z-index: 1;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            color: var(--text-light);
+            max-width: 800px;
+            padding: 2rem;
+            transform-style: preserve-3d;
+        }
+
+        .hero h2 {
+            font-size: 3.5rem;
+            margin-bottom: 1.5rem;
+            line-height: 1.2;
+            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+            background: linear-gradient(to right, var(--text-lighter), var(--accent-light));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            opacity: 0;
+            transform: translateY(30px);
+            animation: fadeInUp 1s ease-out 0.3s forwards;
+        }
+
+        .hero p {
+            font-size: 1.3rem;
+            margin-bottom: 2.5rem;
+            opacity: 0;
+            transform: translateY(30px);
+            animation: fadeInUp 1s ease-out 0.6s forwards;
+            text-shadow: 0 1px 3px rgba(0, 0, 0, 0.2);
+        }
+
+        /* تحسينات جديدة لشريط البحث */
+        .search-container {
+            max-width: 800px;
+            margin: 0 auto;
+            position: relative;
+        }
+
+        .search-bar {
+            display: flex;
+            max-width: 600px;
+            margin: 0 auto;
+            opacity: 0;
+            transform: translateY(30px);
+            animation: fadeInUp 1s ease-out 0.9s forwards;
+            box-shadow: var(--shadow-lg);
+            border-radius: var(--border-radius-md);
+            overflow: hidden;
+            transition: var(--transition-normal);
+            position: relative;
+        }
+
+        .search-bar:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-xl);
+        }
+
+        .search-bar input {
+            flex: 1;
+            padding: 1rem 1.5rem;
+            border: none;
+            font-size: 1.1rem;
+            background: rgba(255, 255, 255, 0.9);
+            transition: var(--transition-normal);
+            font-family: 'Tajawal', sans-serif;
+        }
+
+        .search-bar input:focus {
+            outline: none;
+            background: var(--lighter-color);
+        }
+
+        .search-bar button {
+            padding: 0 1.8rem;
+            background-color: var(--accent-color);
+            color: var(--dark-color);
+            border: none;
+            font-size: 1.2rem;
+            cursor: pointer;
+            transition: var(--transition-normal);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .search-bar button:hover {
+            background-color: var(--accent-light);
+        }
+
+        .search-results {
+            position: absolute;
+            top: 100%;
+            left: 0;
+            width: 100%;
+            background: var(--lighter-color);
+            border-radius: var(--border-radius-md);
+            box-shadow: var(--shadow-xl);
+            margin-top: 0.5rem;
+            max-height: 400px;
+            overflow-y: auto;
+            display: none;
+            z-index: 100;
+        }
+
+        .search-result-item {
+            padding: 1rem;
+            border-bottom: 1px solid var(--gray-medium);
+            cursor: pointer;
+            transition: var(--transition-fast);
+        }
+
+        .search-result-item:hover {
+            background: var(--gray-light);
+        }
+
+        .search-result-item h4 {
+            color: var(--primary-color);
+            margin-bottom: 0.5rem;
+        }
+
+        .search-result-item p {
+            color: var(--gray-dark);
+            font-size: 0.9rem;
+        }
+
+        /* قسم المقالات - تحسينات جديدة */
+        .articles-section {
+            margin: 5rem 0;
+            position: relative;
+        }
+
+        .articles-section::before {
+            content: '';
+            position: absolute;
+            top: -100px;
+            left: -100px;
+            width: 300px;
+            height: 300px;
+            background: radial-gradient(circle, var(--secondary-color), transparent 70%);
+            opacity: 0.1;
+            z-index: -1;
+            animation: floating 15s ease-in-out infinite alternate;
+        }
+
+        .articles-section::after {
+            content: '';
+            position: absolute;
+            bottom: -100px;
+            right: -100px;
+            width: 300px;
+            height: 300px;
+            background: radial-gradient(circle, var(--accent-color), transparent 70%);
+            opacity: 0.1;
+            z-index: -1;
+            animation: floating 15s ease-in-out infinite alternate-reverse;
+        }
+
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            margin-bottom: 3rem;
+            position: relative;
+        }
+
+        .section-header h2 {
+            font-size: 2.5rem;
+            color: var(--primary-color);
+            position: relative;
+            padding-bottom: 1rem;
+            font-weight: 800;
+        }
+
+        .section-header h2::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            right: 0;
+            width: 120px;
+            height: 5px;
+            background: var(--gradient-accent);
+            border-radius: 5px;
+            animation: widthGrow 1.5s ease-out forwards;
+        }
+
+        .articles-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            gap: 2.5rem;
+            perspective: 1000px;
+        }
+
+        .article-card {
+            background-color: var(--lighter-color);
+            border-radius: var(--border-radius-xl);
+            overflow: hidden;
+            box-shadow: var(--shadow-lg);
+            transition: var(--transition-bounce);
+            position: relative;
+            transform-style: preserve-3d;
+            border: 1px solid rgba(0, 0, 0, 0.05);
+        }
+
+        .article-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, rgba(91, 192, 190, 0.1), rgba(248, 243, 43, 0.05));
+            z-index: 1;
+            opacity: 0;
+            transition: var(--transition-normal);
+        }
+
+        .article-card:hover {
+            transform: translateY(-10px) rotateX(5deg) rotateY(-2deg);
+            box-shadow: var(--shadow-2xl);
+        }
+
+        .article-card:hover::before {
+            opacity: 1;
+        }
+
+        .article-image {
+            height: 220px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .article-image::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(to top, rgba(0, 0, 0, 0.7), transparent 50%);
+            opacity: 0.5;
+            transition: var(--transition-normal);
+        }
+
+        .article-card:hover .article-image::after {
+            opacity: 0.8;
+        }
+
+        .article-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: var(--transition-slow);
+            transform-origin: center;
+        }
+
+        .article-card:hover .article-image img {
+            transform: scale(1.1);
+        }
+
+        .article-content {
+            padding: 1.8rem;
+            position: relative;
+            z-index: 2;
+        }
+
+        .article-category {
+            display: inline-block;
+            background: var(--gradient-accent);
+            color: var(--dark-color);
+            padding: 0.4rem 1rem;
+            border-radius: var(--border-radius-full);
+            font-size: 0.8rem;
+            margin-bottom: 1rem;
+            font-weight: 700;
+            box-shadow: var(--shadow-sm);
+            transition: var(--transition-normal);
+        }
+
+        .article-card:hover .article-category {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-md);
+        }
+
+        .article-title {
+            font-size: 1.5rem;
+            margin-bottom: 0.8rem;
+            color: var(--dark-color);
+            font-weight: 700;
+            transition: var(--transition-fast);
+        }
+
+        .article-card:hover .article-title {
+            color: var(--primary-color);
+        }
+
+        .article-excerpt {
+            color: var(--text-color);
+            margin-bottom: 1.5rem;
+            display: -webkit-box;
+            -webkit-line-clamp: 3;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+            opacity: 0.8;
+        }
+
+        .article-meta {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 0.9rem;
+            color: var(--gray-dark);
+        }
+
+        .article-author {
+            display: flex;
+            align-items: center;
+            gap: 0.7rem;
+        }
+
+        .author-avatar {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 2px solid var(--accent-color);
+            transition: var(--transition-normal);
+        }
+
+        .article-card:hover .author-avatar {
+            transform: scale(1.1);
+            box-shadow: 0 0 0 3px var(--accent-color);
+        }
+
+        /* قسم الفلاسفة - تحسينات جديدة */
+        .philosophers-section {
+            margin: 6rem 0;
+            position: relative;
+        }
+
+        .philosophers-section::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 500px;
+            height: 500px;
+            background: radial-gradient(circle, var(--primary-color), transparent 70%);
+            opacity: 0.05;
+            z-index: -1;
+            animation: pulse 15s ease-in-out infinite;
+        }
+
+        .philosophers-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 3rem;
+            perspective: 1000px;
+        }
+
+        .philosopher-card {
+            background-color: var(--lighter-color);
+            border-radius: var(--border-radius-xl);
+            overflow: hidden;
+            box-shadow: var(--shadow-lg);
+            transition: var(--transition-bounce);
+            text-align: center;
+            padding: 2rem;
+            position: relative;
+            transform-style: preserve-3d;
+            border: 1px solid rgba(0, 0, 0, 0.05);
+            z-index: 1;
+        }
+
+        .philosopher-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, rgba(91, 192, 190, 0.1), rgba(248, 243, 43, 0.05));
+            z-index: -1;
+            opacity: 0;
+            transition: var(--transition-normal);
+        }
+
+        .philosopher-card:hover {
+            transform: translateY(-10px) rotateX(5deg) rotateY(2deg);
+            box-shadow: var(--shadow-2xl);
+        }
+
+        .philosopher-card:hover::before {
+            opacity: 1;
+        }
+
+        .philosopher-avatar-container {
+            position: relative;
+            width: 140px;
+            height: 140px;
+            margin: 0 auto 1.5rem;
+            perspective: 1000px;
+        }
+
+        .philosopher-avatar {
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 5px solid var(--secondary-color);
+            transition: var(--transition-bounce);
+            box-shadow: var(--shadow-md);
+            position: relative;
+            z-index: 2;
+        }
+
+        .philosopher-avatar-container::before {
+            content: '';
+            position: absolute;
+            top: -10px;
+            left: -10px;
+            right: -10px;
+            bottom: -10px;
+            border-radius: 50%;
+            background: var(--gradient-accent);
+            z-index: 1;
+            opacity: 0;
+            transition: var(--transition-normal);
+            animation: rotate 20s linear infinite;
+        }
+
+        .philosopher-card:hover .philosopher-avatar-container::before {
+            opacity: 0.5;
+        }
+
+        .philosopher-card:hover .philosopher-avatar {
+            transform: scale(1.05);
+            box-shadow: 0 10px 25px rgba(91, 192, 190, 0.4);
+        }
+
+        .philosopher-name {
+            font-size: 1.5rem;
+            margin-bottom: 0.5rem;
+            color: var(--dark-color);
+            font-weight: 700;
+            position: relative;
+            display: inline-block;
+        }
+
+        .philosopher-name::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            right: 0;
+            width: 0;
+            height: 3px;
+            background: var(--accent-color);
+            transition: var(--transition-bounce);
+        }
+
+        .philosopher-card:hover .philosopher-name::after {
+            width: 100%;
+            left: 0;
+        }
+
+        .philosopher-era {
+            color: var(--secondary-color);
+            font-weight: 700;
+            margin-bottom: 1.2rem;
+            font-size: 0.9rem;
+            letter-spacing: 1px;
+        }
+
+        .philosopher-bio {
+            color: var(--text-color);
+            font-size: 0.95rem;
+            margin-bottom: 2rem;
+            display: -webkit-box;
+            -webkit-line-clamp: 4;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+            opacity: 0.8;
+            line-height: 1.8;
+        }
+
+        /* قسم إنشاء مقال - تحسينات جديدة */
+        .create-article {
+            max-width: 900px;
+            margin: 4rem auto;
+            background-color: var(--lighter-color);
+            border-radius: var(--border-radius-xl);
+            box-shadow: var(--shadow-xl);
+            padding: 3rem;
+            position: relative;
+            overflow: hidden;
+            border: 1px solid rgba(0, 0, 0, 0.05);
+        }
+
+        .create-article::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, rgba(91, 192, 190, 0.05), rgba(248, 243, 43, 0.03));
+            z-index: 0;
+        }
+
+        .create-article h2 {
+            font-size: 2.5rem;
+            margin-bottom: 3rem;
+            color: var(--primary-color);
+            text-align: center;
+            position: relative;
+            z-index: 1;
+            font-weight: 800;
+        }
+
+        .create-article h2::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100px;
+            height: 4px;
+            background: var(--gradient-accent);
+            border-radius: 4px;
+        }
+
+        .editor-toolbar {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin-bottom: 1.5rem;
+            padding-bottom: 1.5rem;
+            border-bottom: 1px solid var(--gray-medium);
+            position: relative;
+            z-index: 1;
+        }
+
+        .editor-toolbar button {
+            background-color: var(--gray-light);
+            border: none;
+            padding: 0.6rem 1rem;
+            border-radius: var(--border-radius-sm);
+            cursor: pointer;
+            transition: var(--transition-normal);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--dark-color);
+        }
+
+        .editor-toolbar button:hover {
+            background-color: var(--gray-medium);
+            transform: translateY(-2px);
+        }
+
+        .editor-toolbar button.active {
+            background-color: var(--secondary-color);
+            color: white;
+        }
+
+        #article-content {
+            min-height: 400px;
+            border: 1px solid var(--gray-medium);
+            border-radius: var(--border-radius-lg);
+            padding: 1.5rem;
+            margin-bottom: 2rem;
+            background-color: white;
+            transition: var(--transition-normal);
+            position: relative;
+            z-index: 1;
+        }
+
+        #article-content:focus {
+            outline: none;
+            border-color: var(--secondary-color);
+            box-shadow: 0 0 0 3px rgba(91, 192, 190, 0.2);
+        }
+
+        .form-row {
+            display: flex;
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        .form-row .form-group {
+            flex: 1;
+        }
+
+        /* قسم الأسئلة الفلسفية الجديد */
+        .questions-section {
+            margin: 6rem 0;
+            position: relative;
+        }
+
+        .questions-container {
+            background-color: var(--lighter-color);
+            border-radius: var(--border-radius-xl);
+            box-shadow: var(--shadow-xl);
+            padding: 3rem;
+            position: relative;
+            overflow: hidden;
+            border: 1px solid rgba(0, 0, 0, 0.05);
+        }
+
+        .question-card {
+            background-color: white;
+            border-radius: var(--border-radius-lg);
+            padding: 2rem;
+            margin-bottom: 2rem;
+            box-shadow: var(--shadow-md);
+            border: 1px solid var(--gray-medium);
+        }
+
+        .question-text {
+            font-size: 1.3rem;
+            margin-bottom: 1.5rem;
+            color: var(--dark-color);
+            font-weight: 600;
+        }
+
+        .options-container {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+
+        .option {
+            padding: 1rem;
+            border: 2px solid var(--gray-medium);
+            border-radius: var(--border-radius-md);
+            cursor: pointer;
+            transition: var(--transition-fast);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .option:hover {
+            border-color: var(--secondary-color);
+        }
+
+        .option.selected {
+            border-color: var(--accent-color);
+            background-color: rgba(248, 243, 43, 0.1);
+        }
+
+        .option.correct {
+            border-color: var(--success-color);
+            background-color: rgba(72, 187, 120, 0.1);
+        }
+
+        .option.incorrect {
+            border-color: var(--danger-color);
+            background-color: rgba(245, 101, 101, 0.1);
+        }
+
+        .explanation {
+            padding: 1.5rem;
+            background-color: var(--gray-light);
+            border-radius: var(--border-radius-md);
+            margin-top: 1.5rem;
+            display: none;
+        }
+
+        .explanation h4 {
+            color: var(--primary-color);
+            margin-bottom: 1rem;
+        }
+
+        .next-question-btn {
+            display: none;
+            margin-top: 1.5rem;
+        }
+
+        /* التذييل - تحسينات جديدة */
+        footer {
+            background: var(--gradient-primary);
+            color: var(--text-light);
+            padding: 4rem 2rem;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        footer::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url('https://images.unsplash.com/photo-1518655048521-f130df041f66?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80') center/cover;
+            opacity: 0.1;
+            z-index: 0;
+        }
+
+        .footer-content {
+            max-width: var(--max-width);
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 3rem;
+            text-align: right;
+            position: relative;
+            z-index: 1;
+        }
+
+        .footer-column h3 {
+            font-size: 1.5rem;
+            margin-bottom: 2rem;
+            position: relative;
+            display: inline-block;
+            font-weight: 700;
+        }
+
+        .footer-column h3::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            right: 0;
+            width: 60px;
+            height: 4px;
+            background: var(--gradient-accent);
+            border-radius: 4px;
+        }
+
+        .footer-column p {
+            margin-bottom: 1.5rem;
+            line-height: 1.8;
+            opacity: 0.9;
+        }
+
+        .footer-column ul {
+            list-style: none;
+        }
+
+        .footer-column li {
+            margin-bottom: 1rem;
+            transition: var(--transition-fast);
+        }
+
+        .footer-column li:hover {
+            transform: translateX(-5px);
+        }
+
+        .footer-column a {
+            color: var(--text-light);
+            text-decoration: none;
+            transition: var(--transition-fast);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            opacity: 0.9;
+        }
+
+        .footer-column a:hover {
+            color: var(--accent-color);
+            opacity: 1;
+        }
+
+        .footer-column a i {
+            font-size: 1.1rem;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 1rem;
+            justify-content: flex-start;
+            margin-top: 2rem;
+        }
+
+        .social-links a {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 45px;
+            height: 45px;
+            background-color: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            color: white;
+            transition: var(--transition-bounce);
+            font-size: 1.2rem;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .social-links a:hover {
+            background-color: var(--accent-color);
+            color: var(--dark-color);
+            transform: translateY(-5px) scale(1.1);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        .copyright {
+            margin-top: 4rem;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            font-size: 0.9rem;
+            color: rgba(255, 255, 255, 0.7);
+            position: relative;
+            z-index: 1;
+        }
+
+        /* نماذج المصادقة - تحسينات جديدة */
+        .auth-modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.8);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 2000;
+            opacity: 0;
+            visibility: hidden;
+            transition: var(--transition-slow);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+        }
+
+        .auth-modal.active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .auth-container {
+            background-color: var(--lighter-color);
+            border-radius: var(--border-radius-xl);
+            width: 100%;
+            max-width: 500px;
+            box-shadow: var(--shadow-2xl);
+            transform: translateY(50px) scale(0.9);
+            transition: var(--transition-bounce);
+            overflow: hidden;
+            position: relative;
+            border: 1px solid rgba(0, 0, 0, 0.1);
+        }
+
+        .auth-modal.active .auth-container {
+            transform: translateY(0) scale(1);
+        }
+
+        .auth-header {
+            background: var(--gradient-primary);
+            color: white;
+            padding: 2rem;
+            text-align: center;
+            position: relative;
+        }
+
+        .auth-header h2 {
+            font-size: 2rem;
+            font-weight: 700;
+        }
+
+        .close-modal {
+            position: absolute;
+            top: 1.5rem;
+            left: 1.5rem;
+            background: none;
+            border: none;
+            color: white;
+            font-size: 1.8rem;
+            cursor: pointer;
+            transition: var(--transition-fast);
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+        }
+
+        .close-modal:hover {
+            background-color: rgba(255, 255, 255, 0.2);
+            transform: rotate(90deg);
+        }
+
+        .auth-tabs {
+            display: flex;
+            border-bottom: 1px solid var(--gray-medium);
+        }
+
+        .auth-tab {
+            flex: 1;
+            text-align: center;
+            padding: 1.2rem;
+            cursor: pointer;
+            transition: var(--transition-fast);
+            font-weight: 600;
+            color: var(--gray-dark);
+            position: relative;
+        }
+
+        .auth-tab.active {
+            color: var(--primary-color);
+        }
+
+        .auth-tab::after {
+            content: '';
+            position: absolute;
+            bottom: -1px;
+            right: 0;
+            width: 0;
+            height: 3px;
+            background: var(--gradient-accent);
+            transition: var(--transition-bounce);
+        }
+
+        .auth-tab.active::after {
+            width: 100%;
+            left: 0;
+        }
+
+        .auth-content {
+            padding: 2.5rem;
+        }
+
+        .auth-form {
+            display: none;
+        }
+
+        .auth-form.active {
+            display: block;
+            animation: fadeIn 0.5s ease-out;
+        }
+
+        .form-group {
+            margin-bottom: 1.8rem;
+            position: relative;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.7rem;
+            font-weight: 600;
+            color: var(--dark-color);
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 1rem 1.2rem;
+            border: 1px solid var(--gray-medium);
+            border-radius: var(--border-radius-md);
+            font-size: 1rem;
+            transition: var(--transition-normal);
+            background-color: white;
+            font-family: 'Tajawal', sans-serif;
+        }
+
+        .form-control:focus {
+            border-color: var(--secondary-color);
+            outline: none;
+            box-shadow: 0 0 0 3px rgba(91, 192, 190, 0.2);
+        }
+
+        .auth-footer {
+            text-align: center;
+            margin-top: 2rem;
+            font-size: 0.9rem;
+            color: var(--gray-dark);
+        }
+
+        .auth-footer a {
+            color: var(--secondary-color);
+            font-weight: 600;
+            text-decoration: none;
+            transition: var(--transition-fast);
+        }
+
+        .auth-footer a:hover {
+            color: var(--primary-color);
+            text-decoration: underline;
+        }
+
+        /* تأثيرات الحركة الأساسية */
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        @keyframes fadeInUp {
+            from { 
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to { 
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeInDown {
+            from { 
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            to { 
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeInLeft {
+            from { 
+                opacity: 0;
+                transform: translateX(30px);
+            }
+            to { 
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        @keyframes fadeInRight {
+            from { 
+                opacity: 0;
+                transform: translateX(-30px);
+            }
+            to { 
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        @keyframes floating {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+            100% { transform: translateY(0px); }
+        }
+
+        @keyframes floatingX {
+            0% { transform: translateX(0px); }
+            50% { transform: translateX(-20px); }
+            100% { transform: translateX(0px); }
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); opacity: 0.05; }
+            50% { transform: scale(1.05); opacity: 0.1; }
+            100% { transform: scale(1); opacity: 0.05; }
+        }
+
+        @keyframes rotate {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        @keyframes widthGrow {
+            from { width: 0; }
+            to { width: 120px; }
+        }
+
+        @keyframes typewriter {
+            from { width: 0; }
+            to { width: 100%; }
+        }
+
+        @keyframes blinkCursor {
+            from, to { border-color: transparent; }
+            50% { border-color: var(--accent-color); }
+        }
+
+        /* تأثيرات النص الكتابي */
+        .typewriter {
+            overflow: hidden;
+            white-space: nowrap;
+            margin: 0 auto;
+            letter-spacing: 1px;
+            animation: typewriter 3s steps(40) 0.3s 1 normal both,
+                       blinkCursor 0.75s step-end infinite;
+            border-right: 3px solid var(--accent-color);
+        }
+
+        /* تأثيرات الظهور */
+        .reveal {
+            position: relative;
+            opacity: 0;
+            transition: var(--transition-slow);
+        }
+
+        .reveal.active {
+            opacity: 1;
+        }
+
+        .reveal-left {
+            transform: translateX(-50px);
+        }
+
+        .reveal-right {
+            transform: translateX(50px);
+        }
+
+        .reveal-up {
+            transform: translateY(50px);
+        }
+
+        .reveal-down {
+            transform: translateY(-50px);
+        }
+
+        .reveal.active {
+            transform: translate(0, 0);
+        }
+
+        /* شريط التقدم */
+        .progress-container {
+            width: 100%;
+            height: 5px;
+            background-color: rgba(248, 243, 43, 0.1);
+            position: fixed;
+            top: 0;
+            left: 0;
+            z-index: 9999;
+        }
+
+        .progress-bar {
+            height: 100%;
+            background: var(--gradient-accent);
+            width: 0%;
+            transition: width 0.1s ease;
+            box-shadow: 0 0 10px rgba(248, 243, 43, 0.5);
+        }
+
+        /* تأثيرات ثلاثية الأبعاد للبطاقات */
+        .card-3d {
+            transform-style: preserve-3d;
+            perspective: 1000px;
+            transition: var(--transition-normal);
+        }
+
+        .card-3d:hover {
+            transform: rotateY(10deg) rotateX(5deg) translateY(-10px);
+            box-shadow: var(--shadow-2xl);
+        }
+
+        /* تأثيرات الجسور الطافية */
+        .floating-bridge {
+            position: relative;
+        }
+
+        .floating-bridge::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, rgba(91, 192, 190, 0.1), rgba(248, 243, 43, 0.05));
+            z-index: -1;
+            border-radius: var(--border-radius-xl);
+            transform: translateY(20px) scale(0.95);
+            opacity: 0.5;
+            transition: var(--transition-normal);
+        }
+
+        .floating-bridge:hover::before {
+            transform: translateY(30px) scale(0.9);
+            opacity: 0.3;
+        }
+
+        /* تأثيرات الجسور الطافية العكسية */
+        .floating-bridge-reverse::before {
+            transform: translateY(-20px) scale(0.95);
+        }
+
+        .floating-bridge-reverse:hover::before {
+            transform: translateY(-30px) scale(0.9);
+        }
+
+        /* تأثيرات الإضاءة */
+        .light-effect {
+            position: relative;
+            overflow: hidden;
+        }
+
+        .light-effect::after {
+            content: "";
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255, 255, 255, 0.8), transparent 70%);
+            opacity: 0;
+            transition: var(--transition-slow);
+            pointer-events: none;
+        }
+
+        .light-effect:hover::after {
+            opacity: 0.3;
+        }
+
+        /* تأثيرات النبض */
+        .pulse-effect {
+            animation: pulse 2s infinite ease-in-out;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(248, 243, 43, 0.4); }
+            70% { transform: scale(1.05); box-shadow: 0 0 0 15px rgba(248, 243, 43, 0); }
+        }
+
+        /* تأثيرات الاهتزاز */
+        .shake-effect {
+            animation: shake 0.5s cubic-bezier(.36,.07,.19,.97) both;
+        }
+
+        @keyframes shake {
+            10%, 90% { transform: translateX(-1px); }
+            20%, 80% { transform: translateX(2px); }
+            30%, 50%, 70% { transform: translateX(-4px); }
+            40%, 60% { transform: translateX(4px); }
+        }
+
+        /* تأثيرات التمايل */
+        .wobble-effect {
+            animation: wobble 2s ease-in-out infinite;
+        }
+
+        @keyframes wobble {
+            0%, 100% { transform: translateX(0%); }
+            15% { transform: translateX(-5px) rotate(-5deg); }
+            30% { transform: translateX(3px) rotate(3deg); }
+            45% { transform: translateX(-3px) rotate(-3deg); }
+            60% { transform: translateX(2px) rotate(2deg); }
+            75% { transform: translateX(-1px) rotate(-1deg); }
+        }
+
+        /* تأثيرات النبض القلبي */
+        .heartbeat-effect {
+            animation: heartbeat 1.5s ease-in-out infinite;
+        }
+
+        @keyframes heartbeat {
+            0% { transform: scale(1); }
+            14% { transform: scale(1.1); }
+            28% { transform: scale(1); }
+            42% { transform: scale(1.1); }
+            70% { transform: scale(1); }
+        }
+
+        /* تأثيرات الانزلاق */
+        .slide-in-effect {
+            animation: slideIn 0.5s ease-out forwards;
+        }
+
+        @keyframes slideIn {
+            from { transform: translateY(100px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+
+        /* تأثيرات التلاشي */
+        .fade-out-effect {
+            animation: fadeOut 0.5s ease-out forwards;
+        }
+
+        @keyframes fadeOut {
+            from { opacity: 1; }
+            to { opacity: 0; }
+        }
+
+        /* تأثيرات الانعكاس */
+        .reflect-effect {
+            position: relative;
+        }
+
+        .reflect-effect::after {
+            content: '';
+            position: absolute;
+            bottom: -20px;
+            left: 0;
+            width: 100%;
+            height: 20px;
+            background: linear-gradient(to bottom, rgba(255,255,255,0.3), rgba(255,255,255,0));
+            transform: scaleY(-1);
+            opacity: 0.5;
+            filter: blur(5px);
+        }
+
+        /* تأثيرات ثلاثية الأبعاد */
+        .transform-3d {
+            transform-style: preserve-3d;
+            perspective: 1000px;
+        }
+
+        .rotate-3d-effect {
+            animation: rotate3d 10s linear infinite;
+        }
+
+        @keyframes rotate3d {
+            0% { transform: rotateX(0) rotateY(0) rotateZ(0); }
+            100% { transform: rotateX(360deg) rotateY(360deg) rotateZ(360deg); }
+        }
+
+        /* تأثيرات الظل */
+        .shadow-effect {
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
+            transition: var(--transition-normal);
+        }
+
+        .shadow-effect:hover {
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+        }
+
+        /* تأثيرات التدرج اللوني */
+        .gradient-effect {
+            background: linear-gradient(90deg, var(--primary-color), var(--secondary-color), var(--accent-color));
+            background-size: 300% 300%;
+            animation: gradient 5s ease infinite;
+        }
+
+        @keyframes gradient {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        /* تأثيرات الخلفية المتحركة */
+        .animated-bg-effect {
+            background: linear-gradient(-45deg, var(--primary-color), var(--dark-color), var(--secondary-color), var(--accent-color));
+            background-size: 400% 400%;
+            animation: gradientBG 15s ease infinite;
+        }
+
+        @keyframes gradientBG {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        /* تأثيرات النص المتحرك */
+        .marquee-effect {
+            white-space: nowrap;
+            overflow: hidden;
+            box-sizing: border-box;
+        }
+
+        .marquee-effect span {
+            display: inline-block;
+            padding-left: 100%;
+            animation: marquee 15s linear infinite;
+        }
+
+        @keyframes marquee {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-100%); }
+        }
+
+        /* تأثيرات التكبير */
+        .zoom-in-effect {
+            animation: zoomIn 0.5s ease-out forwards;
+        }
+
+        @keyframes zoomIn {
+            from { transform: scale(0.5); opacity: 0; }
+            to { transform: scale(1); opacity: 1; }
+        }
+
+        /* تأثيرات التصغير */
+        .zoom-out-effect {
+            animation: zoomOut 0.5s ease-out forwards;
+        }
+
+        @keyframes zoomOut {
+            from { transform: scale(1.5); opacity: 0; }
+            to { transform: scale(1); opacity: 1; }
+        }
+
+        /* تأثيرات الانقلاب */
+        .flip-effect {
+            animation: flip 1s ease-out forwards;
+        }
+
+        @keyframes flip {
+            from { transform: rotateY(90deg); opacity: 0; }
+            to { transform: rotateY(0); opacity: 1; }
+        }
+
+        /* تأثيرات الارتداد */
+        .bounce-effect {
+            animation: bounce 0.5s ease-out;
+        }
+
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% { transform: translateY(0); }
+            40% { transform: translateY(-20px); }
+            60% { transform: translateY(-10px); }
+        }
+
+        /* تأثيرات الوميض */
+        .flash-effect {
+            animation: flash 1s ease-out;
+        }
+
+        @keyframes flash {
+            0%, 50%, 100% { opacity: 1; }
+            25%, 75% { opacity: 0.3; }
+        }
+
+        /* تأثيرات الضوء */
+        .glow-effect {
+            animation: glow 2s ease-in-out infinite alternate;
+        }
+
+        @keyframes glow {
+            from { box-shadow: 0 0 5px rgba(248, 243, 43, 0.5); }
+            to { box-shadow: 0 0 20px rgba(248, 243, 43, 0.8); }
+        }
+
+        /* تأثيرات الإطالة */
+        .stretch-effect {
+            animation: stretch 2s ease-out infinite alternate;
+        }
+
+        @keyframes stretch {
+            from { transform: scaleX(1); }
+            to { transform: scaleX(1.1); }
+        }
+
+        /* تأثيرات التموج */
+        .ripple-effect {
+            position: relative;
+            overflow: hidden;
+        }
+
+        .ripple-effect:after {
+            content: "";
+            display: block;
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            pointer-events: none;
+            background-image: radial-gradient(circle, #fff 10%, transparent 10.01%);
+            background-repeat: no-repeat;
+            background-position: 50%;
+            transform: scale(10, 10);
+            opacity: 0;
+            transition: transform .5s, opacity 1s;
+        }
+
+        .ripple-effect:active:after {
+            transform: scale(0, 0);
+            opacity: 0.3;
+            transition: 0s;
+        }
+
+        /* تأثيرات الانزلاق الجانبي */
+        .slide-left-effect {
+            animation: slideLeft 0.5s ease-out forwards;
+        }
+
+        @keyframes slideLeft {
+            from { transform: translateX(100%); opacity: 0; }
+            to { transform: translateX(0); opacity: 1; }
+        }
+
+        .slide-right-effect {
+            animation: slideRight 0.5s ease-out forwards;
+        }
+
+        @keyframes slideRight {
+            from { transform: translateX(-100%); opacity: 0; }
+            to { transform: translateX(0); opacity: 1; }
+        }
+
+        /* تأثيرات الانزلاق العلوي */
+        .slide-top-effect {
+            animation: slideTop 0.5s ease-out forwards;
+        }
+
+        @keyframes slideTop {
+            from { transform: translateY(-100%); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+
+        /* تأثيرات الانزلاق السفلي */
+        .slide-bottom-effect {
+            animation: slideBottom 0.5s ease-out forwards;
+        }
+
+        @keyframes slideBottom {
+            from { transform: translateY(100%); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+
+        /* تأثيرات الدوران ثلاثي الأبعاد */
+        .rotate-3d-effect {
+            animation: rotate3d 5s linear infinite;
+        }
+
+        @keyframes rotate3d {
+            0% { transform: rotateX(0) rotateY(0) rotateZ(0); }
+            100% { transform: rotateX(360deg) rotateY(360deg) rotateZ(360deg); }
+        }
+
+        /* تأثيرات التلاشي التدريجي */
+        .fade-in-up-effect {
+            animation: fadeInUp 0.5s ease-out forwards;
+        }
+
+        .fade-in-down-effect {
+            animation: fadeInDown 0.5s ease-out forwards;
+        }
+
+        .fade-in-left-effect {
+            animation: fadeInLeft 0.5s ease-out forwards;
+        }
+
+        .fade-in-right-effect {
+            animation: fadeInRight 0.5s ease-out forwards;
+        }
+
+        /* تأثيرات التلاشي الخلفي */
+        .fade-out-up-effect {
+            animation: fadeOutUp 0.5s ease-out forwards;
+        }
+
+        @keyframes fadeOutUp {
+            from { opacity: 1; transform: translateY(0); }
+            to { opacity: 0; transform: translateY(-20px); }
+        }
+
+        .fade-out-down-effect {
+            animation: fadeOutDown 0.5s ease-out forwards;
+        }
+
+        @keyframes fadeOutDown {
+            from { opacity: 1; transform: translateY(0); }
+            to { opacity: 0; transform: translateY(20px); }
+        }
+
+        .fade-out-left-effect {
+            animation: fadeOutLeft 0.5s ease-out forwards;
+        }
+
+        @keyframes fadeOutLeft {
+            from { opacity: 1; transform: translateX(0); }
+            to { opacity: 0; transform: translateX(20px); }
+        }
+
+        .fade-out-right-effect {
+            animation: fadeOutRight 0.5s ease-out forwards;
+        }
+
+        @keyframes fadeOutRight {
+            from { opacity: 1; transform: translateX(0); }
+            to { opacity: 0; transform: translateX(-20px); }
+        }
+
+        /* تأثيرات التكبير التدريجي */
+        .zoom-in-up-effect {
+            animation: zoomInUp 0.5s ease-out forwards;
+        }
+
+        @keyframes zoomInUp {
+            from { opacity: 0; transform: scale(0.5) translateY(20px); }
+            to { opacity: 1; transform: scale(1) translateY(0); }
+        }
+
+        .zoom-in-down-effect {
+            animation: zoomInDown 0.5s ease-out forwards;
+        }
+
+        @keyframes zoomInDown {
+            from { opacity: 0; transform: scale(0.5) translateY(-20px); }
+            to { opacity: 1; transform: scale(1) translateY(0); }
+        }
+
+        .zoom-in-left-effect {
+            animation: zoomInLeft 0.5s ease-out forwards;
+        }
+
+        @keyframes zoomInLeft {
+            from { opacity: 0; transform: scale(0.5) translateX(20px); }
+            to { opacity: 1; transform: scale(1) translateX(0); }
+        }
+
+        .zoom-in-right-effect {
+            animation: zoomInRight 0.5s ease-out forwards;
+        }
+
+        @keyframes zoomInRight {
+            from { opacity: 0; transform: scale(0.5) translateX(-20px); }
+            to { opacity: 1; transform: scale(1) translateX(0); }
+        }
+
+        /* تأثيرات التصغير التدريجي */
+        .zoom-out-up-effect {
+            animation: zoomOutUp 0.5s ease-out forwards;
+        }
+
+        @keyframes zoomOutUp {
+            from { opacity: 1; transform: scale(1) translateY(0); }
+            to { opacity: 0; transform: scale(0.5) translateY(-20px); }
+        }
+
+        .zoom-out-down-effect {
+            animation: zoomOutDown 0.5s ease-out forwards;
+        }
+
+        @keyframes zoomOutDown {
+            from { opacity: 1; transform: scale(1) translateY(0); }
+            to { opacity: 0; transform: scale(0.5) translateY(20px); }
+        }
+
+        .zoom-out-left-effect {
+            animation: zoomOutLeft 0.5s ease-out forwards;
+        }
+
+        @keyframes zoomOutLeft {
+            from { opacity: 1; transform: scale(1) translateX(0); }
+            to { opacity: 0; transform: scale(0.5) translateX(20px); }
+        }
+
+        .zoom-out-right-effect {
+            animation: zoomOutRight 0.5s ease-out forwards;
+        }
+
+        @keyframes zoomOutRight {
+            from { opacity: 1; transform: scale(1) translateX(0); }
+            to { opacity: 0; transform: scale(0.5) translateX(-20px); }
+        }
+
+        /* تأثيرات الانزلاق مع التكبير */
+        .slide-zoom-in-effect {
+            animation: slideZoomIn 0.5s ease-out forwards;
+        }
+
+        @keyframes slideZoomIn {
+            from { opacity: 0; transform: translateY(20px) scale(0.5); }
+            to { opacity: 1; transform: translateY(0) scale(1); }
+        }
+
+        .slide-zoom-out-effect {
+            animation: slideZoomOut 0.5s ease-out forwards;
+        }
+
+        @keyframes slideZoomOut {
+            from { opacity: 1; transform: translateY(0) scale(1); }
+            to { opacity: 0; transform: translateY(20px) scale(0.5); }
+        }
+
+        /* تأثيرات الدوران مع التلاشي */
+        .rotate-fade-in-effect {
+            animation: rotateFadeIn 0.5s ease-out forwards;
+        }
+
+        @keyframes rotateFadeIn {
+            from { opacity: 0; transform: rotate(-180deg); }
+            to { opacity: 1; transform: rotate(0); }
+        }
+
+        .rotate-fade-out-effect {
+            animation: rotateFadeOut 0.5s ease-out forwards;
+        }
+
+        @keyframes rotateFadeOut {
+            from { opacity: 1; transform: rotate(0); }
+            to { opacity: 0; transform: rotate(180deg); }
+        }
+
+        /* تأثيرات الارتداد مع التلاشي */
+        .bounce-fade-in-effect {
+            animation: bounceFadeIn 0.5s ease-out forwards;
+        }
+
+        @keyframes bounceFadeIn {
+            0% { opacity: 0; transform: scale(0.5); }
+            50% { opacity: 1; transform: scale(1.1); }
+            100% { opacity: 1; transform: scale(1); }
+        }
+
+        .bounce-fade-out-effect {
+            animation: bounceFadeOut 0.5s ease-out forwards;
+        }
+
+        @keyframes bounceFadeOut {
+            0% { opacity: 1; transform: scale(1); }
+            50% { opacity: 0.5; transform: scale(1.1); }
+            100% { opacity: 0; transform: scale(0.5); }
+        }
+
+        /* تأثيرات الانزلاق مع الارتداد */
+        .slide-bounce-in-effect {
+            animation: slideBounceIn 0.5s ease-out forwards;
+        }
+
+        @keyframes slideBounceIn {
+            0% { opacity: 0; transform: translateY(50px); }
+            50% { opacity: 1; transform: translateY(-10px); }
+            100% { opacity: 1; transform: translateY(0); }
+        }
+
+        .slide-bounce-out-effect {
+            animation: slideBounceOut 0.5s ease-out forwards;
+        }
+
+        @keyframes slideBounceOut {
+            0% { opacity: 1; transform: translateY(0); }
+            50% { opacity: 0.5; transform: translateY(-10px); }
+            100% { opacity: 0; transform: translateY(50px); }
+        }
+
+        /* تأثيرات الدوران مع الارتداد */
+        .rotate-bounce-in-effect {
+            animation: rotateBounceIn 0.5s ease-out forwards;
+        }
+
+        @keyframes rotateBounceIn {
+            0% { opacity: 0; transform: rotate(-90deg) scale(0.5); }
+            50% { opacity: 1; transform: rotate(10deg) scale(1.1); }
+            100% { opacity: 1; transform: rotate(0) scale(1); }
+        }
+
+        .rotate-bounce-out-effect {
+            animation: rotateBounceOut 0.5s ease-out forwards;
+        }
+
+        @keyframes rotateBounceOut {
+            0% { opacity: 1; transform: rotate(0) scale(1); }
+            50% { opacity: 0.5; transform: rotate(10deg) scale(1.1); }
+            100% { opacity: 0; transform: rotate(90deg) scale(0.5); }
+        }
+
+        /* تأثيرات التكبير مع الارتداد */
+        .zoom-bounce-in-effect {
+            animation: zoomBounceIn 0.5s ease-out forwards;
+        }
+
+        @keyframes zoomBounceIn {
+            0% { opacity: 0; transform: scale(0.5); }
+            50% { opacity: 1; transform: scale(1.1); }
+            100% { opacity: 1; transform: scale(1); }
+        }
+
+        .zoom-bounce-out-effect {
+            animation: zoomBounceOut 0.5s ease-out forwards;
+        }
+
+        @keyframes zoomBounceOut {
+            0% { opacity: 1; transform: scale(1); }
+            50% { opacity: 0.5; transform: scale(1.1); }
+            100% { opacity: 0; transform: scale(0.5); }
+        }
+
+        /* تأثيرات الانزلاق مع الدوران */
+        .slide-rotate-in-effect {
+            animation: slideRotateIn 0.5s ease-out forwards;
+        }
+
+        @keyframes slideRotateIn {
+            from { opacity: 0; transform: translateY(50px) rotate(-30deg); }
+            to { opacity: 1; transform: translateY(0) rotate(0); }
+        }
+
+        .slide-rotate-out-effect {
+            animation: slideRotateOut 0.5s ease-out forwards;
+        }
+
+        @keyframes slideRotateOut {
+            from { opacity: 1; transform: translateY(0) rotate(0); }
+            to { opacity: 0; transform: translateY(50px) rotate(30deg); }
+        }
+
+        /* تأثيرات التكبير مع الدوران */
+        .zoom-rotate-in-effect {
+            animation: zoomRotateIn 0.5s ease-out forwards;
+        }
+
+        @keyframes zoomRotateIn {
+            from { opacity: 0; transform: scale(0.5) rotate(-90deg); }
+            to { opacity: 1; transform: scale(1) rotate(0); }
+        }
+
+        .zoom-rotate-out-effect {
+            animation: zoomRotateOut 0.5s ease-out forwards;
+        }
+
+        @keyframes zoomRotateOut {
+            from { opacity: 1; transform: scale(1) rotate(0); }
+            to { opacity: 0; transform: scale(0.5) rotate(90deg); }
+        }
+
+        /* تأثيرات الارتداد مع الدوران */
+        .bounce-rotate-in-effect {
+            animation: bounceRotateIn 0.5s ease-out forwards;
+        }
+
+        @keyframes bounceRotateIn {
+            0% { opacity: 0; transform: scale(0.5) rotate(-90deg); }
+            50% { opacity: 1; transform: scale(1.1) rotate(10deg); }
+            100% { opacity: 1; transform: scale(1) rotate(0); }
+        }
+
+        .bounce-rotate-out-effect {
+            animation: bounceRotateOut 0.5s ease-out forwards;
+        }
+
+        @keyframes bounceRotateOut {
+            0% { opacity: 1; transform: scale(1) rotate(0); }
+            50% { opacity: 0.5; transform: scale(1.1) rotate(10deg); }
+            100% { opacity: 0; transform: scale(0.5) rotate(90deg); }
+        }
+
+        /* تأثيرات الانزلاق مع التكبير والدوران */
+        .slide-zoom-rotate-in-effect {
+            animation: slideZoomRotateIn 0.5s ease-out forwards;
+        }
+
+        @keyframes slideZoomRotateIn {
+            from { opacity: 0; transform: translateY(50px) scale(0.5) rotate(-90deg); }
+            to { opacity: 1; transform: translateY(0) scale(1) rotate(0); }
+        }
+
+        .slide-zoom-rotate-out-effect {
+            animation: slideZoomRotateOut 0.5s ease-out forwards;
+        }
+
+        @keyframes slideZoomRotateOut {
+            from { opacity: 1; transform: translateY(0) scale(1) rotate(0); }
+            to { opacity: 0; transform: translateY(50px) scale(0.5) rotate(90deg); }
+        }
+
+        /* تأثيرات الارتداد مع التكبير والدوران */
+        .bounce-zoom-rotate-in-effect {
+            animation: bounceZoomRotateIn 0.5s ease-out forwards;
+        }
+
+        @keyframes bounceZoomRotateIn {
+            0% { opacity: 0; transform: scale(0.5) rotate(-90deg); }
+            50% { opacity: 1; transform: scale(1.1) rotate(10deg); }
+            100% { opacity: 1; transform: scale(1) rotate(0); }
+        }
+
+        .bounce-zoom-rotate-out-effect {
+            animation: bounceZoomRotateOut 0.5s ease-out forwards;
+        }
+
+        @keyframes bounceZoomRotateOut {
+            0% { opacity: 1; transform: scale(1) rotate(0); }
+            50% { opacity: 0.5; transform: scale(1.1) rotate(10deg); }
+            100% { opacity: 0; transform: scale(0.5) rotate(90deg); }
+        }
+
+        /* تأثيرات الانزلاق مع الارتداد والدوران */
+        .slide-bounce-rotate-in-effect {
+            animation: slideBounceRotateIn 0.5s ease-out forwards;
+        }
+
+        @keyframes slideBounceRotateIn {
+            0% { opacity: 0; transform: translateY(50px) scale(0.5) rotate(-90deg); }
+            50% { opacity: 1; transform: translateY(-10px) scale(1.1) rotate(10deg); }
+            100% { opacity: 1; transform: translateY(0) scale(1) rotate(0); }
+        }
+
+        .slide-bounce-rotate-out-effect {
+            animation: slideBounceRotateOut 0.5s ease-out forwards;
+        }
+
+        @keyframes slideBounceRotateOut {
+            0% { opacity: 1; transform: translateY(0) scale(1) rotate(0); }
+            50% { opacity: 0.5; transform: translateY(-10px) scale(1.1) rotate(10deg); }
+            100% { opacity: 0; transform: translateY(50px) scale(0.5) rotate(90deg); }
+        }
+
+        /* تأثيرات التكبير مع الارتداد والدوران */
+        .zoom-bounce-rotate-in-effect {
+            animation: zoomBounceRotateIn 0.5s ease-out forwards;
+        }
+
+        @keyframes zoomBounceRotateIn {
+            0% { opacity: 0; transform: scale(0.5) rotate(-90deg); }
+            50% { opacity: 1; transform: scale(1.1) rotate(10deg); }
+            100% { opacity: 1; transform: scale(1) rotate(0); }
+        }
+
+        .zoom-bounce-rotate-out-effect {
+            animation: zoomBounceRotateOut 0.5s ease-out forwards;
+        }
+
+        @keyframes zoomBounceRotateOut {
+            0% { opacity: 1; transform: scale(1) rotate(0); }
+            50% { opacity: 0.5; transform: scale(1.1) rotate(10deg); }
+            100% { opacity: 0; transform: scale(0.5) rotate(90deg); }
+        }
+
+        /* تأثيرات الانزلاق مع التكبير والارتداد والدوران */
+        .slide-zoom-bounce-rotate-in-effect {
+            animation: slideZoomBounceRotateIn 0.5s ease-out forwards;
+        }
+
+        @keyframes slideZoomBounceRotateIn {
+            0% { opacity: 0; transform: translateY(50px) scale(0.5) rotate(-90deg); }
+            50% { opacity: 1; transform: translateY(-10px) scale(1.1) rotate(10deg); }
+            100% { opacity: 1; transform: translateY(0) scale(1) rotate(0); }
+        }
+
+        .slide-zoom-bounce-rotate-out-effect {
+            animation: slideZoomBounceRotateOut 0.5s ease-out forwards;
+        }
+
+        @keyframes slideZoomBounceRotateOut {
+            0% { opacity: 1; transform: translateY(0) scale(1) rotate(0); }
+            50% { opacity: 0.5; transform: translateY(-10px) scale(1.1) rotate(10deg); }
+            100% { opacity: 0; transform: translateY(50px) scale(0.5) rotate(90deg); }
+        }
+
+        /* تصميم متجاوب */
+        @media (max-width: 1200px) {
+            :root {
+                --max-width: 1000px;
+            }
+        }
+
+        @media (max-width: 992px) {
+            nav ul {
+                gap: 1rem;
+            }
+            
+            .hero h2 {
+                font-size: 3rem;
+            }
+            
+            .articles-grid, .philosophers-grid {
+                grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            }
+        }
+
+        @media (max-width: 768px) {
+            header {
+                flex-direction: column;
+                height: auto;
+                padding: 1rem;
+                gap: 1.5rem;
+            }
+            
+            header.scrolled {
+                height: auto;
+            }
+            
+            nav ul {
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            
+            .hero {
+                height: 60vh;
+            }
+            
+            .hero h2 {
+                font-size: 2.5rem;
+            }
+            
+            .hero p {
+                font-size: 1.1rem;
+            }
+            
+            .section-header {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 1.5rem;
+            }
+            
+            .footer-content {
+                grid-template-columns: 1fr 1fr;
+                text-align: right;
+            }
+            
+            .footer-column h3::after {
+                right: 0;
+                transform: none;
+            }
+            
+            .form-row {
+                flex-direction: column;
+                gap: 0;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .hero {
+                height: 50vh;
+            }
+            
+            .hero h2 {
+                font-size: 2rem;
+            }
+            
+            .hero p {
+                font-size: 1rem;
+            }
+            
+            .articles-grid, .philosophers-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .footer-content {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+            
+            .footer-column h3::after {
+                right: 50%;
+                transform: translateX(50%);
+            }
+            
+            .social-links {
+                justify-content: center;
+            }
+        }
+
+        /* أنماط إضافية للملف الشخصي والمقالات التفصيلية */
+        .profile-container {
+            max-width: 1200px;
+            margin: 2rem auto;
+            padding: 2rem;
+            background-color: var(--lighter-color);
+            border-radius: var(--border-radius-xl);
+            box-shadow: var(--shadow-xl);
+        }
+        
+        .profile-header {
+            display: flex;
+            align-items: center;
+            gap: 2rem;
+            margin-bottom: 3rem;
+            flex-wrap: wrap;
+        }
+        
+        .profile-avatar {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 5px solid var(--secondary-color);
+            box-shadow: var(--shadow-lg);
+        }
+        
+        .profile-info {
+            flex: 1;
+        }
+        
+        .profile-name {
+            font-size: 2rem;
+            color: var(--primary-color);
+            margin-bottom: 0.5rem;
+        }
+        
+        .profile-role {
+            display: inline-block;
+            background: var(--gradient-accent);
+            color: var(--dark-color);
+            padding: 0.3rem 1rem;
+            border-radius: var(--border-radius-full);
+            font-size: 0.9rem;
+            font-weight: 700;
+        }
+        
+        .profile-bio {
+            margin: 1rem 0;
+            color: var(--text-color);
+            line-height: 1.8;
+        }
+        
+        .profile-meta {
+            display: flex;
+            gap: 1.5rem;
+            color: var(--gray-dark);
+        }
+        
+        .profile-meta-item {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        .edit-profile-btn {
+            margin-top: 1rem;
+        }
+        
+        .profile-tabs {
+            display: flex;
+            border-bottom: 1px solid var(--gray-medium);
+            margin-bottom: 2rem;
+        }
+        
+        .profile-tab {
+            padding: 1rem 2rem;
+            cursor: pointer;
+            position: relative;
+            font-weight: 600;
+            color: var(--gray-dark);
+        }
+        
+        .profile-tab.active {
+            color: var(--primary-color);
+        }
+        
+        .profile-tab.active::after {
+            content: '';
+            position: absolute;
+            bottom: -1px;
+            right: 0;
+            width: 100%;
+            height: 3px;
+            background: var(--gradient-accent);
+        }
+        
+        .profile-content {
+            display: none;
+        }
+        
+        .profile-content.active {
+            display: block;
+            animation: fadeIn 0.5s ease-out;
+        }
+        
+        /* نماذج التعديل */
+        .edit-form {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        .form-actions {
+            display: flex;
+            gap: 1rem;
+            margin-top: 2rem;
+        }
+        
+        /* المقالات الشخصية */
+        .user-articles-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        /* أنماط المقال التفصيلي */
+        .article-detail {
+            max-width: 900px;
+            margin: 2rem auto;
+            background-color: var(--lighter-color);
+            border-radius: var(--border-radius-xl);
+            box-shadow: var(--shadow-xl);
+            overflow: hidden;
+        }
+        
+        .article-header-image {
+            height: 400px;
+            overflow: hidden;
+            position: relative;
+        }
+        
+        .article-header-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        
+        .article-header-image::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(to top, rgba(0, 0, 0, 0.7), transparent 60%);
+        }
+        
+        .article-header-content {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            padding: 2rem;
+            color: white;
+            z-index: 2;
+        }
+        
+        .article-category-badge {
+            display: inline-block;
+            background: var(--gradient-accent);
+            color: var(--dark-color);
+            padding: 0.5rem 1.5rem;
+            border-radius: var(--border-radius-full);
+            font-weight: 700;
+            margin-bottom: 1rem;
+        }
+        
+        .article-title {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            line-height: 1.3;
+        }
+        
+        .article-meta {
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+            margin-bottom: 1.5rem;
+        }
+        
+        .article-author {
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+        }
+        
+        .author-avatar {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 2px solid var(--accent-color);
+        }
+        
+        .article-actions {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1.5rem;
+        }
+        
+        .article-content {
+            padding: 3rem;
+            line-height: 1.8;
+        }
+        
+        .article-content p {
+            margin-bottom: 1.5rem;
+            font-size: 1.1rem;
+        }
+        
+        .article-content img {
+            max-width: 100%;
+            height: auto;
+            border-radius: var(--border-radius-md);
+            margin: 1.5rem 0;
+        }
+        
+        .article-content blockquote {
+            border-right: 4px solid var(--secondary-color);
+            padding-right: 1.5rem;
+            margin: 1.5rem 0;
+            font-style: italic;
+            color: var(--primary-color);
+        }
+        
+        .article-stats {
+            display: flex;
+            gap: 2rem;
+            padding: 1rem 3rem;
+            border-top: 1px solid var(--gray-medium);
+            border-bottom: 1px solid var(--gray-medium);
+        }
+        
+        .stat-item {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: var(--gray-dark);
+            cursor: pointer;
+            transition: var(--transition-fast);
+        }
+        
+        .stat-item:hover {
+            color: var(--primary-color);
+        }
+        
+        .stat-item.active i {
+            color: var(--accent-color);
+        }
+        
+        .comments-section {
+            padding: 2rem 3rem;
+        }
+        
+        .comments-title {
+            font-size: 1.5rem;
+            margin-bottom: 1.5rem;
+            color: var(--primary-color);
+        }
+        
+        .comment-form {
+            margin-bottom: 2rem;
+        }
+        
+        .comment-form textarea {
+            width: 100%;
+            padding: 1rem;
+            border: 1px solid var(--gray-medium);
+            border-radius: var(--border-radius-md);
+            min-height: 100px;
+            margin-bottom: 1rem;
+            font-family: 'Tajawal', sans-serif;
+        }
+        
+        .comments-list {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+        
+        .comment {
+            display: flex;
+            gap: 1rem;
+            padding: 1.5rem;
+            background-color: white;
+            border-radius: var(--border-radius-lg);
+            box-shadow: var(--shadow-sm);
+        }
+        
+        .comment-avatar {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 2px solid var(--gray-medium);
+        }
+        
+        .comment-content {
+            flex: 1;
+        }
+        
+        .comment-header {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 0.5rem;
+        }
+        
+        .comment-author {
+            font-weight: 600;
+            color: var(--primary-color);
+        }
+        
+        .comment-date {
+            color: var(--gray-dark);
+            font-size: 0.9rem;
+        }
+        
+        .related-articles {
+            max-width: 1200px;
+            margin: 3rem auto;
+        }
+        
+        .section-title {
+            font-size: 1.8rem;
+            margin-bottom: 2rem;
+            color: var(--primary-color);
+            position: relative;
+            padding-bottom: 0.5rem;
+        }
+        
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            right: 0;
+            width: 80px;
+            height: 4px;
+            background: var(--gradient-accent);
+            border-radius: 4px;
+        }
+    </style>
+</head>
+<body>
+    <!-- شريط التقدم -->
+    <div class="progress-container">
+        <div class="progress-bar" id="progressBar"></div>
+    </div>
+
+    <!-- الرأس -->
+    <header id="mainHeader">
+        <div class="logo" id="homeLink">
+            <i class="fas fa-brain"></i>
+            <h1>فلسفة</h1>
+        </div>
+        
+        <nav>
+            <ul>
+                <li><a href="#" class="nav-link active"><i class="fas fa-home"></i> الرئيسية</a></li>
+                <li><a href="#" class="nav-link"><i class="fas fa-book-open"></i> المقالات</a></li>
+                <li><a href="#" class="nav-link"><i class="fas fa-users"></i> الفلاسفة</a></li>
+                <li><a href="#" class="nav-link"><i class="fas fa-graduation-cap"></i> المدارس</a></li>
+                <li><a href="#" class="nav-link"><i class="fas fa-question-circle"></i> الأسئلة</a></li>
+                <li><a href="#" class="nav-link"><i class="fas fa-envelope"></i> اتصل بنا</a></li>
+            </ul>
+        </nav>
+        
+        <div class="auth-buttons" id="authButtons">
+            <button class="btn btn-outline" id="loginBtn"><i class="fas fa-sign-in-alt"></i> تسجيل الدخول</button>
+            <button class="btn btn-primary pulse-effect" id="registerBtn"><i class="fas fa-user-plus"></i> إنشاء حساب</button>
+        </div>
+    </header>
+
+    <!-- المحتوى الرئيسي -->
+    <main>
+        <!-- قسم البطل -->
+        <section class="hero">
+            <div class="hero-content">
+                <h2 class="text-gradient">استكشف عالم الفلسفة والفكر</h2>
+                <p>منصة تفاعلية للباحثين عن المعرفة والحكمة، شارك أفكارك وناقش أعظم العقول في التاريخ</p>
+                <div class="search-container">
+                    <div class="search-bar">
+                        <input type="text" id="searchInput" placeholder="ابحث عن مقالات أو فلاسفة...">
+                        <button id="searchButton"><i class="fas fa-search"></i></button>
+                    </div>
+                    <div class="search-results" id="searchResults"></div>
+                </div>
+            </div>
+            
+            <!-- عناصر زخرفية متحركة -->
+            <div class="floating-element" style="position: absolute; top: 20%; left: 10%; width: 50px; height: 50px; background: rgba(248, 243, 43, 0.3); border-radius: 50%; filter: blur(5px); animation: floating 8s ease-in-out infinite;"></div>
+            <div class="floating-element" style="position: absolute; bottom: 30%; right: 15%; width: 70px; height: 70px; background: rgba(91, 192, 190, 0.3); border-radius: 50%; filter: blur(7px); animation: floating 10s ease-in-out infinite reverse;"></div>
+            <div class="floating-element" style="position: absolute; top: 40%; right: 20%; width: 30px; height: 30px; background: rgba(255, 255, 255, 0.4); border-radius: 50%; filter: blur(3px); animation: floating 12s ease-in-out infinite alternate;"></div>
+        </section>
+
+        <!-- قسم المقالات -->
+        <section class="articles-section">
+            <div class="section-header">
+                <h2 class="text-gradient">أحدث المقالات</h2>
+                <a href="#" class="btn btn-outline">عرض الكل <i class="fas fa-arrow-left"></i></a>
+            </div>
+            
+            <div class="articles-grid" id="articlesGrid">
+                <!-- سيتم ملؤها بواسطة JavaScript -->
+            </div>
+        </section>
+
+        <!-- قسم الفلاسفة -->
+        <section class="philosophers-section">
+            <div class="section-header">
+                <h2 class="text-gradient">أشهر الفلاسفة</h2>
+                <a href="#" class="btn btn-outline">عرض الكل <i class="fas fa-arrow-left"></i></a>
+            </div>
+            
+            <div class="philosophers-grid" id="philosophersGrid">
+                <!-- سيتم ملؤها بواسطة JavaScript -->
+            </div>
+        </section>
+
+        <!-- قسم الأسئلة الفلسفية الجديد -->
+        <section class="questions-section">
+            <div class="section-header">
+                <h2 class="text-gradient">أسئلة فلسفية</h2>
+                <a href="#" class="btn btn-outline">عرض الكل <i class="fas fa-arrow-left"></i></a>
+            </div>
+            
+            <div class="questions-container">
+                <div class="question-card">
+                    <div class="question-text">
+                        ما هي الفكرة الرئيسية في فلسفة ديكارت؟
+                    </div>
+                    <div class="options-container">
+                        <div class="option" data-correct="false">
+                            أن العالم يتكون من مادة واحدة
+                        </div>
+                        <div class="option" data-correct="true">
+                            "أنا أفكر، إذن أنا موجود" هي الحقيقة الأساسية
+                        </div>
+                        <div class="option" data-correct="false">
+                            أن المعرفة تأتي من الحواس فقط
+                        </div>
+                        <div class="option" data-correct="false">
+                            أن الأخلاق نسبية وتختلف باختلاف الثقافات
+                        </div>
+                    </div>
+                    <div class="explanation">
+                        <h4>التفسير:</h4>
+                        <p>مقولة ديكارت "أنا أفكر، إذن أنا موجود" (Cogito, ergo sum) تعتبر حجر الزاوية في فلسفته. لقد استخدم الشك المنهجي للوصول إلى حقيقة لا يمكن الشك فيها، وهي أنه إذا كان يشك، فهو يفكر، وإذا كان يفكر، فهو موجود.</p>
+                    </div>
+                    <button class="btn btn-primary next-question-btn">السؤال التالي <i class="fas fa-arrow-left"></i></button>
+                </div>
+            </div>
+        </section>
+
+        <!-- قسم إنشاء مقال -->
+        <section class="create-article" id="createArticleSection">
+            <h2>شارك أفكارك مع العالم</h2>
+            <form id="articleForm">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="article-title">عنوان المقال</label>
+                        <input type="text" id="article-title" class="form-control" placeholder="اكتب عنواناً جذاباً لمقالك" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="article-category">التصنيف</label>
+                        <select id="article-category" class="form-control" required>
+                            <option value="">اختر تصنيفاً</option>
+                            <option value="existentialism">وجودية</option>
+                            <option value="ethics">أخلاقيات</option>
+                            <option value="epistemology">نظرية المعرفة</option>
+                            <option value="metaphysics">ميتافيزيقا</option>
+                            <option value="political">فلسفة سياسية</option>
+                        </select>
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label for="article-image">صورة المقال</label>
+                    <div class="file-upload">
+                        <input type="file" id="article-image" class="form-control" accept="image/*">
+                        <label for="article-image" class="file-upload-label">
+                            <i class="fas fa-cloud-upload-alt"></i> اختر صورة
+                        </label>
+                        <div id="image-preview" style="margin-top: 1rem; display: none;">
+                            <img id="preview-image" src="#" alt="معاينة الصورة" style="max-width: 200px; max-height: 200px; border-radius: var(--border-radius-md);">
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label>محتوى المقال</label>
+                    <div class="editor-toolbar">
+                        <button type="button" title="عريض" data-command="bold"><i class="fas fa-bold"></i></button>
+                        <button type="button" title="مائل" data-command="italic"><i class="fas fa-italic"></i></button>
+                        <button type="button" title="تحته خط" data-command="underline"><i class="fas fa-underline"></i></button>
+                        <button type="button" title="قائمة غير مرتبة" data-command="insertUnorderedList"><i class="fas fa-list-ul"></i></button>
+                        <button type="button" title="قائمة مرتبة" data-command="insertOrderedList"><i class="fas fa-list-ol"></i></button>
+                        <button type="button" title="اقتباس" data-command="formatBlock" data-value="blockquote"><i class="fas fa-quote-right"></i></button>
+                        <button type="button" title="رابط" data-command="createLink"><i class="fas fa-link"></i></button>
+                        <button type="button" title="صورة" data-command="insertImage"><i class="fas fa-image"></i></button>
+                        <button type="button" title="فيديو" data-command="insertHTML" data-value="<iframe width='560' height='315' src='' frameborder='0' allowfullscreen></iframe>"><i class="fas fa-video"></i></button>
+                        <button type="button" title="رمز" data-command="formatBlock" data-value="pre"><i class="fas fa-code"></i></button>
+                    </div>
+                    <div id="article-content" contenteditable="true" placeholder="اكتب محتوى مقالك هنا..." style="min-height: 300px;"></div>
+                </div>
+                
+                <button type="submit" class="btn btn-primary pulse-effect">نشر المقال <i class="fas fa-paper-plane"></i></button>
+            </form>
+            
+            <!-- عناصر زخرفية متحركة -->
+            <div class="floating-element" style="position: absolute; top: -50px; right: -50px; width: 150px; height: 150px; background: rgba(248, 243, 43, 0.1); border-radius: 50%; filter: blur(20px); animation: floating 15s ease-in-out infinite;"></div>
+            <div class="floating-element" style="position: absolute; bottom: -30px; left: -30px; width: 100px; height: 100px; background: rgba(91, 192, 190, 0.1); border-radius: 50%; filter: blur(15px); animation: floating 12s ease-in-out infinite reverse;"></div>
+        </section>
+    </main>
+
+    <!-- التذييل -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-column">
+                <h3>عن المنصة</h3>
+                <p>منصة فلسفية تهدف إلى نشر الفكر الفلسفي وتشجيع الحوار العقلاني بين المهتمين بالفلسفة من مختلف التوجهات والمدارس.</p>
+                <div class="social-links">
+                    <a href="#" class="social-link"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#" class="social-link"><i class="fab fa-twitter"></i></a>
+                    <a href="#" class="social-link"><i class="fab fa-instagram"></i></a>
+                    <a href="#" class="social-link"><i class="fab fa-youtube"></i></a>
+                    <a href="#" class="social-link"><i class="fab fa-linkedin-in"></i></a>
+                </div>
+            </div>
+            
+            <div class="footer-column">
+                <h3>روابط سريعة</h3>
+                <ul>
+                    <li><a href="#"><i class="fas fa-chevron-left"></i> الرئيسية</a></li>
+                    <li><a href="#"><i class="fas fa-chevron-left"></i> المقالات</a></li>
+                    <li><a href="#"><i class="fas fa-chevron-left"></i> الفلاسفة</a></li>
+                    <li><a href="#"><i class="fas fa-chevron-left"></i> المدارس الفلسفية</a></li>
+                    <li><a href="#"><i class="fas fa-chevron-left"></i> الأسئلة</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-column">
+                <h3>المصادر</h3>
+                <ul>
+                    <li><a href="#"><i class="fas fa-chevron-left"></i> كتب فلسفية</a></li>
+                    <li><a href="#"><i class="fas fa-chevron-left"></i> مقالات أكاديمية</a></li>
+                    <li><a href="#"><i class="fas fa-chevron-left"></i> موسوعات</a></li>
+                    <li><a href="#"><i class="fas fa-chevron-left"></i> معاجم مصطلحات</a></li>
+                    <li><a href="#"><i class="fas fa-chevron-left"></i> دورات تعليمية</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-column">
+                <h3>اتصل بنا</h3>
+                <ul>
+                    <li><i class="fas fa-envelope"></i> info@falsafa.com</li>
+                    <li><i class="fas fa-phone"></i> +123456789</li>
+                    <li><i class="fas fa-map-marker-alt"></i> بغداد، العراق</li>
+                </ul>
+            </div>
+        </div>
+        
+        <div class="copyright">
+            <p>&copy;2025 منصة فلسفة. جميع الحقوق محفوظة.</p>
+        </div>
+        
+        <!-- عنصر زخرفي متحرك -->
+        <div class="floating-element" style="position: absolute; bottom: 50px; right: 100px; width: 200px; height: 200px; background: radial-gradient(circle, rgba(248, 243, 43, 0.1), transparent 70%); filter: blur(30px); animation: floating 20s ease-in-out infinite alternate;"></div>
+    </footer>
+
+    <!-- نموذج تسجيل الدخول -->
+    <div class="auth-modal" id="authModal">
+        <div class="auth-container">
+            <div class="auth-header">
+                <button class="close-modal" id="closeModal">&times;</button>
+                <h2 id="modalTitle">تسجيل الدخول</h2>
+            </div>
+            
+            <div class="auth-tabs">
+                <div class="auth-tab active" id="loginTab">تسجيل الدخول</div>
+                <div class="auth-tab" id="registerTab">إنشاء حساب</div>
+            </div>
+            
+            <div class="auth-content">
+                <!-- نموذج تسجيل الدخول -->
+                <form class="auth-form active" id="loginForm">
+                    <div class="form-group">
+                        <label for="loginEmail">البريد الإلكتروني</label>
+                        <input type="email" id="loginEmail" class="form-control" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="loginPassword">كلمة المرور</label>
+                        <input type="password" id="loginPassword" class="form-control" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <button type="submit" class="btn btn-primary btn-block">تسجيل الدخول <i class="fas fa-sign-in-alt"></i></button>
+                    </div>
+                    
+                    <div class="auth-footer">
+                        <a href="#" id="forgotPassword">نسيت كلمة المرور؟</a>
+                    </div>
+                </form>
+                
+                <!-- نموذج التسجيل -->
+                <form class="auth-form" id="registerForm">
+                    <div class="form-group">
+                        <label for="registerName">الاسم الكامل</label>
+                        <input type="text" id="registerName" class="form-control" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="registerEmail">البريد الإلكتروني</label>
+                        <input type="email" id="registerEmail" class="form-control" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="registerPassword">كلمة المرور</label>
+                        <input type="password" id="registerPassword" class="form-control" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="registerConfirmPassword">تأكيد كلمة المرور</label>
+                        <input type="password" id="registerConfirmPassword" class="form-control" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <button type="submit" class="btn btn-primary btn-block">إنشاء حساب <i class="fas fa-user-plus"></i></button>
+                    </div>
+                    
+                    <div class="auth-footer">
+                        <p>بالإنشاء حسابك فإنك توافق على <a href="#">شروط الاستخدام</a> و<a href="#">سياسة الخصوصية</a></p>
+                    </div>
+                </form>
+                
+                <!-- نموذج استعادة كلمة المرور -->
+                <form class="auth-form" id="forgotForm">
+                    <div class="form-group">
+                        <label for="forgotEmail">البريد الإلكتروني</label>
+                        <input type="email" id="forgotEmail" class="form-control" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <button type="submit" class="btn btn-primary btn-block">إرسال رابط الاستعادة <i class="fas fa-paper-plane"></i></button>
+                    </div>
+                    
+                    <div class="auth-footer">
+                        <a href="#" id="backToLogin">العودة إلى تسجيل الدخول</a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- JavaScript -->
+    <script>
+        // نظام إدارة المستخدمين والتخزين
+        class PhilosophyPlatform {
+            constructor() {
+                this.users = JSON.parse(localStorage.getItem('philosophyPlatformUsers')) || [];
+                this.articles = JSON.parse(localStorage.getItem('philosophyPlatformArticles')) || [];
+                this.currentUser = JSON.parse(localStorage.getItem('currentUser')) || null;
+                this.init();
+            }
+
+            init() {
+                this.setupEventListeners();
+                this.loadInitialData();
+                this.checkLoginStatus();
+                this.displayArticles();
+                this.displayPhilosophers();
+            }
+
+            setupEventListeners() {
+                // شريط التقدم
+                window.onscroll = () => {
+                    const winScroll = document.body.scrollTop || document.documentElement.scrollTop;
+                    const height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+                    const scrolled = (winScroll / height) * 100;
+                    document.getElementById("progressBar").style.width = scrolled + "%";
+                    
+                    if (window.scrollY > 100) {
+                        document.getElementById('mainHeader').classList.add('scrolled');
+                    } else {
+                        document.getElementById('mainHeader').classList.remove('scrolled');
+                    }
+                };
+
+                // إدارة نماذج المصادقة
+                document.getElementById("loginBtn").addEventListener("click", () => this.showAuthModal('login'));
+                document.getElementById("registerBtn").addEventListener("click", () => this.showAuthModal('register'));
+                document.getElementById("closeModal").addEventListener("click", () => this.hideAuthModal());
+                document.getElementById("loginTab").addEventListener("click", () => this.switchAuthTab('login'));
+                document.getElementById("registerTab").addEventListener("click", () => this.switchAuthTab('register'));
+                document.getElementById("forgotPassword").addEventListener("click", (e) => this.showForgotPassword(e));
+                document.getElementById("backToLogin").addEventListener("click", (e) => this.backToLogin(e));
+
+                // إرسال النماذج
+                document.getElementById("loginForm").addEventListener("submit", (e) => this.handleLogin(e));
+                document.getElementById("registerForm").addEventListener("submit", (e) => this.handleRegister(e));
+                document.getElementById("forgotForm").addEventListener("submit", (e) => this.handleForgotPassword(e));
+                document.getElementById("articleForm").addEventListener("submit", (e) => this.handleArticleSubmit(e));
+
+                // البحث
+                document.getElementById("searchInput").addEventListener("input", () => this.handleSearch());
+                document.getElementById("searchButton").addEventListener("click", (e) => {
+                    e.preventDefault();
+                    this.handleSearch();
+                });
+
+                // الأسئلة الفلسفية
+                this.setupQuestions();
+            }
+
+            loadInitialData() {
+                // بيانات المستخدمين الافتراضية
+                if (this.users.length === 0) {
+                    this.users = [
+                        {
+                            id: 1,
+                            name: "أحمد محمد",
+                            email: "ahmed@example.com",
+                            password: "Password123",
+                            role: "admin",
+                            bio: "أستاذ الفلسفة الإسلامية بجامعة القاهرة",
+                            image: "https://randomuser.me/api/portraits/men/1.jpg",
+                            joinedDate: "2023-01-15",
+                            articles: [1, 3],
+                            bookmarks: [2],
+                            followedPhilosophers: [1, 3]
+                        },
+                        {
+                            id: 2,
+                            name: "سارة عبدالله",
+                            email: "sara@example.com",
+                            password: "Password123",
+                            role: "author",
+                            bio: "باحثة في الفلسفة الوجودية والأدب",
+                            image: "https://randomuser.me/api/portraits/women/44.jpg",
+                            joinedDate: "2023-03-20",
+                            articles: [2],
+                            bookmarks: [1, 3],
+                            followedPhilosophers: [2, 4]
+                        }
+                    ];
+                    this.saveUsers();
+                }
+
+                // بيانات المقالات الافتراضية
+                if (this.articles.length === 0) {
+                    this.articles = [
+                        {
+                            id: 1,
+                            title: "الوجود يسبق الماهية: قراءة في فكر سارتر",
+                            category: "وجودية",
+                            excerpt: "تعتبر مقولة 'الوجود يسبق الماهية' حجر الزاوية في الفلسفة الوجودية لسارتر، حيث يرى أن الإنسان يوجد أولاً ثم يحدد ماهيته من خلال اختياراته وأفعاله...",
+                            image: "https://images.unsplash.com/photo-1456513080510-7bf3a84b82f8?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1673&q=80",
+                            author: "أحمد محمد",
+                            authorId: 1,
+                            authorImage: "https://randomuser.me/api/portraits/men/1.jpg",
+                            date: "2023-05-15",
+                            content: "<p>مقولة سارتر الشهيرة 'الوجود يسبق الماهية' تمثل جوهر الفلسفة الوجودية. يرى سارتر أن الإنسان لا يولد بماهية محددة مسبقاً، بل يوجد أولاً في العالم، ثم يحدد ماهيته من خلال اختياراته وأفعاله. هذا المفهوم يعطي للإنسان حرية مطلقة ومسؤولية كاملة عن تشكيل هويته ومصيره.</p><p>في كتابه 'الوجود والعدم'، يشرح سارتر كيف أن هذه الحرية قد تكون مصدر قلق للإنسان، لأنها تفرض عليه تحمل مسؤولية كل اختياراته. لكنها في نفس الوقت تمنحه القدرة على إعادة تشكيل نفسه والعالم من حوله.</p>",
+                            likes: 24,
+                            bookmarks: 12,
+                            comments: [
+                                {
+                                    id: 1,
+                                    userId: 2,
+                                    userName: "سارة عبدالله",
+                                    userImage: "https://randomuser.me/api/portraits/women/44.jpg",
+                                    date: "2023-05-16",
+                                    content: "مقال رائع! هل يمكنك أن تشرح أكثر عن علاقة هذا المفهوم بالمسؤولية الأخلاقية؟"
+                                }
+                            ]
+                        },
+                        {
+                            id: 2,
+                            title: "الفضيلة والسعادة عند أرسطو",
+                            category: "أخلاقيات",
+                            excerpt: "يقدم أرسطو في كتابه 'الأخلاق النيقوماخية' رؤية متكاملة للفضيلة والسعادة، حيث يرى أن السعادة الحقيقية تكمن في ممارسة الفضيلة وفقاً لمبدأ الوسط الذهبي...",
+                            image: "https://images.unsplash.com/photo-1589998059171-988d887df646?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1752&q=80",
+                            author: "سارة عبدالله",
+                            authorId: 2,
+                            authorImage: "https://randomuser.me/api/portraits/women/44.jpg",
+                            date: "2023-05-10",
+                            content: "<p>في فلسفته الأخلاقية، يرى أرسطو أن السعادة (اليودايمونيا) هي الهدف الأسمى للإنسان. لكنه يختلف عن المتعة أو الثروة، بل هي نشاط النفس وفقاً للفضيلة الكاملة. الفضيلة عند أرسطو تنقسم إلى نوعين: فضائل عقلية وفضائل أخلاقية.</p><p>مبدأ الوسط الذهبي هو أحد أهم مفاهيم أرسطو الأخلاقية، حيث يرى أن الفضيلة تكمن في الوسط بين رذيلتين. مثلاً، الشجاعة هي الوسط بين الجبن والتهور، والكرم هو الوسط بين البخل والإسراف.</p>",
+                            likes: 18,
+                            bookmarks: 8,
+                            comments: []
+                        }
+                    ];
+                    this.saveArticles();
+                }
+            }
+
+            saveUsers() {
+                localStorage.setItem('philosophyPlatformUsers', JSON.stringify(this.users));
+            }
+
+            saveArticles() {
+                localStorage.setItem('philosophyPlatformArticles', JSON.stringify(this.articles));
+            }
+
+            saveCurrentUser() {
+                localStorage.setItem('currentUser', JSON.stringify(this.currentUser));
+            }
+
+            showAuthModal(type) {
+                const modal = document.getElementById("authModal");
+                modal.classList.add("active");
+                
+                if (type === 'login') {
+                    document.getElementById("loginTab").click();
+                } else {
+                    document.getElementById("registerTab").click();
+                }
+            }
+
+            hideAuthModal() {
+                const modal = document.getElementById("authModal");
+                modal.classList.remove("active");
+            }
+
+            switchAuthTab(tab) {
+                if (tab === 'login') {
+                    document.getElementById("loginTab").classList.add("active");
+                    document.getElementById("registerTab").classList.remove("active");
+                    document.getElementById("loginForm").classList.add("active");
+                    document.getElementById("registerForm").classList.remove("active");
+                    document.getElementById("forgotForm").classList.remove("active");
+                    document.getElementById("modalTitle").textContent = "تسجيل الدخول";
+                } else {
+                    document.getElementById("registerTab").classList.add("active");
+                    document.getElementById("loginTab").classList.remove("active");
+                    document.getElementById("registerForm").classList.add("active");
+                    document.getElementById("loginForm").classList.remove("active");
+                    document.getElementById("forgotForm").classList.remove("active");
+                    document.getElementById("modalTitle").textContent = "إنشاء حساب";
+                }
+            }
+
+            showForgotPassword(e) {
+                e.preventDefault();
+                document.getElementById("loginForm").classList.remove("active");
+                document.getElementById("forgotForm").classList.add("active");
+                document.getElementById("modalTitle").textContent = "استعادة كلمة المرور";
+            }
+
+            backToLogin(e) {
+                e.preventDefault();
+                document.getElementById("forgotForm").classList.remove("active");
+                document.getElementById("loginForm").classList.add("active");
+                document.getElementById("modalTitle").textContent = "تسجيل الدخول";
+            }
+
+            handleLogin(e) {
+                e.preventDefault();
+                const email = document.getElementById("loginEmail").value;
+                const password = document.getElementById("loginPassword").value;
+                
+                if (!email || !password) {
+                    this.showNotification("الرجاء إدخال جميع البيانات المطلوبة", "error");
+                    return;
+                }
+                
+                const user = this.users.find(u => u.email === email && u.password === password);
+                
+                if (user) {
+                    this.currentUser = user;
+                    this.saveCurrentUser();
+                    
+                    this.hideAuthModal();
+                    this.showNotification(`مرحباً بعودتك، ${user.name}!`, "success");
+                    
+                    this.updateUIAfterLogin();
+                } else {
+                    this.showNotification("البريد الإلكتروني أو كلمة المرور غير صحيحة", "error");
+                }
+            }
+
+            handleRegister(e) {
+                e.preventDefault();
+                const name = document.getElementById("registerName").value;
+                const email = document.getElementById("registerEmail").value;
+                const password = document.getElementById("registerPassword").value;
+                const confirmPassword = document.getElementById("registerConfirmPassword").value;
+                
+                if (!name || !email || !password || !confirmPassword) {
+                    this.showNotification("الرجاء إدخال جميع البيانات المطلوبة", "error");
+                    return;
+                }
+                
+                if (password !== confirmPassword) {
+                    this.showNotification("كلمة المرور غير متطابقة", "error");
+                    return;
+                }
+                
+                if (password.length < 6) {
+                    this.showNotification("كلمة المرور يجب أن تكون 6 أحرف على الأقل", "error");
+                    return;
+                }
+                
+                if (this.users.some(u => u.email === email)) {
+                    this.showNotification("هذا البريد الإلكتروني مسجل بالفعل", "error");
+                    return;
+                }
+                
+                const newUser = {
+                    id: this.users.length > 0 ? Math.max(...this.users.map(u => u.id)) + 1 : 1,
+                    name: name,
+                    email: email,
+                    password: password,
+                    role: "user",
+                    bio: "",
+                    image: `https://randomuser.me/api/portraits/${Math.random() > 0.5 ? 'men' : 'women'}/${Math.floor(Math.random() * 100)}.jpg`,
+                    joinedDate: new Date().toISOString().split('T')[0],
+                    articles: [],
+                    bookmarks: [],
+                    followedPhilosophers: []
+                };
+                
+                this.users.push(newUser);
+                this.saveUsers();
+                
+                this.currentUser = newUser;
+                this.saveCurrentUser();
+                
+                this.hideAuthModal();
+                this.showNotification("تم إنشاء الحساب بنجاح! مرحباً بك في منصة فلسفة", "success");
+                
+                this.updateUIAfterLogin();
+            }
+
+            handleForgotPassword(e) {
+                e.preventDefault();
+                const email = document.getElementById("forgotEmail").value;
+                
+                if (!email) {
+                    this.showNotification("الرجاء إدخال البريد الإلكتروني", "error");
+                    return;
+                }
+                
+                // محاكاة إرسال رابط الاستعادة
+                setTimeout(() => {
+                    document.getElementById("forgotForm").classList.remove("active");
+                    document.getElementById("loginForm").classList.add("active");
+                    document.getElementById("modalTitle").textContent = "تسجيل الدخول";
+                    this.showNotification("تم إرسال رابط استعادة كلمة المرور إلى بريدك الإلكتروني!", "success");
+                }, 1000);
+            }
+
+            handleArticleSubmit(e) {
+                e.preventDefault();
+                
+                if (!this.currentUser) {
+                    this.showNotification("يجب تسجيل الدخول لنشر المقالات", "error");
+                    return;
+                }
+                
+                const title = document.getElementById("article-title").value;
+                const category = document.getElementById("article-category").value;
+                const content = document.getElementById("article-content").innerHTML;
+                const imagePreview = document.getElementById("preview-image");
+                
+                if (!title || !category || content === "<br>" || content === "") {
+                    this.showNotification("الرجاء إدخال جميع البيانات المطلوبة", "error");
+                    return;
+                }
+                
+                const newArticle = {
+                    id: this.articles.length > 0 ? Math.max(...this.articles.map(a => a.id)) + 1 : 1,
+                    title: title,
+                    category: document.querySelector(`#article-category option[value="${category}"]`).textContent,
+                    excerpt: content.replace(/<[^>]*>/g, "").substring(0, 150) + "...",
+                    image: imagePreview.src || "https://images.unsplash.com/photo-1456513080510-7bf3a84b82f8?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1673&q=80",
+                    author: this.currentUser.name,
+                    authorId: this.currentUser.id,
+                    authorImage: this.currentUser.image,
+                    date: new Date().toISOString().split('T')[0],
+                    content: content,
+                    likes: 0,
+                    bookmarks: 0,
+                    comments: []
+                };
+                
+                this.articles.unshift(newArticle);
+                this.saveArticles();
+                
+                // إضافة المقال إلى مقالات المستخدم
+                const userIndex = this.users.findIndex(u => u.id === this.currentUser.id);
+                if (userIndex !== -1) {
+                    if (!this.users[userIndex].articles) {
+                        this.users[userIndex].articles = [];
+                    }
+                    this.users[userIndex].articles.push(newArticle.id);
+                    this.saveUsers();
+                    
+                    // تحديث المستخدم الحالي
+                    this.currentUser.articles = this.users[userIndex].articles;
+                    this.saveCurrentUser();
+                }
+                
+                this.showNotification("تم نشر المقال بنجاح!", "success");
+                this.displayArticles();
+                
+                // إعادة تعيين النموذج
+                document.getElementById("articleForm").reset();
+                document.getElementById("article-content").innerHTML = "";
+                document.getElementById("image-preview").style.display = "none";
+            }
+
+            handleSearch() {
+                const query = document.getElementById("searchInput").value.trim().toLowerCase();
+                const searchResults = document.getElementById("searchResults");
+                
+                if (query.length > 2) {
+                    const filteredArticles = this.articles.filter(article => 
+                        article.title.toLowerCase().includes(query) || 
+                        article.excerpt.toLowerCase().includes(query) ||
+                        article.category.toLowerCase().includes(query)
+                    );
+                    
+                    const filteredPhilosophers = this.philosophers.filter(philosopher => 
+                        philosopher.name.toLowerCase().includes(query) || 
+                        philosopher.bio.toLowerCase().includes(query) ||
+                        philosopher.era.toLowerCase().includes(query)
+                    );
+                    
+                    this.displaySearchResults(filteredArticles, filteredPhilosophers);
+                } else {
+                    searchResults.style.display = "none";
+                }
+            }
+
+            displaySearchResults(articles, philosophers) {
+                const searchResults = document.getElementById("searchResults");
+                searchResults.innerHTML = "";
+                
+                if (articles.length === 0 && philosophers.length === 0) {
+                    searchResults.style.display = "none";
+                    return;
+                }
+                
+                if (articles.length > 0) {
+                    const articlesHeader = document.createElement("div");
+                    articlesHeader.className = "search-result-header";
+                    articlesHeader.textContent = "المقالات";
+                    articlesHeader.style.padding = "1rem";
+                    articlesHeader.style.fontWeight = "bold";
+                    articlesHeader.style.color = "var(--primary-color)";
+                    articlesHeader.style.borderBottom = "1px solid var(--gray-medium)";
+                    searchResults.appendChild(articlesHeader);
+                    
+                    articles.forEach(article => {
+                        const resultItem = document.createElement("div");
+                        resultItem.className = "search-result-item";
+                        resultItem.innerHTML = `
+                            <h4>${article.title}</h4>
+                            <p>${article.category} - ${article.author}</p>
+                        `;
+                        
+                        resultItem.addEventListener("click", () => {
+                            this.viewArticle(article);
+                        });
+                        
+                        searchResults.appendChild(resultItem);
+                    });
+                }
+                
+                if (philosophers.length > 0) {
+                    const philosophersHeader = document.createElement("div");
+                    philosophersHeader.className = "search-result-header";
+                    philosophersHeader.textContent = "الفلاسفة";
+                    philosophersHeader.style.padding = "1rem";
+                    philosophersHeader.style.fontWeight = "bold";
+                    philosophersHeader.style.color = "var(--primary-color)";
+                    philosophersHeader.style.borderBottom = "1px solid var(--gray-medium)";
+                    philosophersHeader.style.borderTop = articles.length > 0 ? "1px solid var(--gray-medium)" : "none";
+                    searchResults.appendChild(philosophersHeader);
+                    
+                    philosophers.forEach(philosopher => {
+                        const resultItem = document.createElement("div");
+                        resultItem.className = "search-result-item";
+                        resultItem.innerHTML = `
+                            <h4>${philosopher.name}</h4>
+                            <p>${philosopher.era}</p>
+                        `;
+                        
+                        resultItem.addEventListener("click", () => {
+                            this.viewPhilosopher(philosopher);
+                        });
+                        
+                        searchResults.appendChild(resultItem);
+                    });
+                }
+                
+                searchResults.style.display = "block";
+            }
+
+            viewArticle(article) {
+                localStorage.setItem("currentArticle", JSON.stringify(article));
+                // في تطبيق حقيقي، ستقوم بتوجيه المستخدم إلى صفحة المقال
+                this.showNotification(`عرض مقال: ${article.title}`, "info");
+                document.getElementById("searchResults").style.display = "none";
+            }
+
+            viewPhilosopher(philosopher) {
+                localStorage.setItem("currentPhilosopher", JSON.stringify(philosopher));
+                // في تطبيق حقيقي، ستقوم بتوجيه المستخدم إلى صفحة الفيلسوف
+                this.showNotification(`عرض فيلسوف: ${philosopher.name}`, "info");
+                document.getElementById("searchResults").style.display = "none";
+            }
+
+            checkLoginStatus() {
+                if (this.currentUser) {
+                    this.updateUIAfterLogin();
+                }
+            }
+
+            updateUIAfterLogin() {
+                const authButtons = document.querySelector(".auth-buttons");
+                authButtons.innerHTML = `
+                    <div class="user-menu" style="position: relative;">
+                        <button class="btn btn-outline" id="userMenuBtn" style="display: flex; align-items: center; gap: 0.5rem;">
+                            <img src="${this.currentUser.image}" alt="صورة المستخدم" style="width: 36px; height: 36px; border-radius: 50%; object-fit: cover; border: 2px solid var(--accent-color);">
+                            <span>مرحباً، ${this.currentUser.name.split(' ')[0]}</span>
+                        </button>
+                        <div class="user-dropdown" style="position: absolute; top: 100%; left: 0; background-color: var(--lighter-color); border-radius: var(--border-radius-md); box-shadow: var(--shadow-xl); padding: 1rem; width: 200px; display: none; z-index: 1000; border: 1px solid var(--gray-medium);">
+                            <a href="#" class="profile-link" style="display: block; padding: 0.5rem; color: var(--dark-color); text-decoration: none; transition: var(--transition-fast); border-radius: var(--border-radius-sm);">
+                                <i class="fas fa-user"></i> الملف الشخصي
+                            </a>
+                            <a href="#" class="my-articles-link" style="display: block; padding: 0.5rem; color: var(--dark-color); text-decoration: none; transition: var(--transition-fast); border-radius: var(--border-radius-sm);">
+                                <i class="fas fa-edit"></i> مقالاتي
+                            </a>
+                            <a href="#" class="settings-link" style="display: block; padding: 0.5rem; color: var(--dark-color); text-decoration: none; transition: var(--transition-fast); border-radius: var(--border-radius-sm);">
+                                <i class="fas fa-cog"></i> الإعدادات
+                            </a>
+                            <hr style="border: none; border-top: 1px solid var(--gray-medium); margin: 0.5rem 0;">
+                            <a href="#" id="logoutBtn" style="display: block; padding: 0.5rem; color: var(--danger-color); text-decoration: none; transition: var(--transition-fast); border-radius: var(--border-radius-sm);">
+                                <i class="fas fa-sign-out-alt"></i> تسجيل الخروج
+                            </a>
+                        </div>
+                    </div>
+                `;
+                
+                // إدارة القائمة المنسدلة للمستخدم
+                const userMenuBtn = document.getElementById("userMenuBtn");
+                const userDropdown = document.querySelector(".user-dropdown");
+                
+                userMenuBtn.addEventListener("click", function(e) {
+                    e.stopPropagation();
+                    userDropdown.style.display = userDropdown.style.display === "block" ? "none" : "block";
+                });
+                
+                // إغلاق القائمة عند النقر خارجها
+                document.addEventListener("click", function() {
+                    userDropdown.style.display = "none";
+                });
+                
+                // تسجيل الخروج
+                document.getElementById("logoutBtn").addEventListener("click", (e) => {
+                    e.preventDefault();
+                    this.logout();
+                });
+
+                // الروابط الأخرى في القائمة
+                document.querySelector(".profile-link").addEventListener("click", (e) => {
+                    e.preventDefault();
+                    this.showProfile();
+                });
+
+                document.querySelector(".my-articles-link").addEventListener("click", (e) => {
+                    e.preventDefault();
+                    this.showMyArticles();
+                });
+
+                document.querySelector(".settings-link").addEventListener("click", (e) => {
+                    e.preventDefault();
+                    this.showSettings();
+                });
+            }
+
+            logout() {
+                this.currentUser = null;
+                localStorage.removeItem('currentUser');
+                
+                const authButtons = document.querySelector(".auth-buttons");
+                authButtons.innerHTML = `
+                    <button class="btn btn-outline" id="loginBtn"><i class="fas fa-sign-in-alt"></i> تسجيل الدخول</button>
+                    <button class="btn btn-primary pulse-effect" id="registerBtn"><i class="fas fa-user-plus"></i> إنشاء حساب</button>
+                `;
+                
+                // إعادة إضافة مستمعي الأحداث للأزرار الجديدة
+                document.getElementById("loginBtn").addEventListener("click", () => this.showAuthModal('login'));
+                document.getElementById("registerBtn").addEventListener("click", () => this.showAuthModal('register'));
+                
+                this.showNotification("تم تسجيل الخروج بنجاح", "success");
+            }
+
+            showProfile() {
+                this.showNotification("عرض الملف الشخصي", "info");
+                // في تطبيق حقيقي، ستقوم بتوجيه المستخدم إلى صفحة الملف الشخصي
+            }
+
+            showMyArticles() {
+                this.showNotification("عرض مقالاتي", "info");
+                // في تطبيق حقيقي، ستقوم بتوجيه المستخدم إلى صفحة مقالات المستخدم
+            }
+
+            showSettings() {
+                this.showNotification("عرض الإعدادات", "info");
+                // في تطبيق حقيقي، ستقوم بتوجيه المستخدم إلى صفحة الإعدادات
+            }
+
+            displayArticles() {
+                const articlesGrid = document.getElementById("articlesGrid");
+                articlesGrid.innerHTML = "";
+                
+                this.articles.forEach(article => {
+                    const articleCard = document.createElement("article");
+                    articleCard.className = "article-card reveal reveal-up card-3d floating-bridge";
+                    articleCard.innerHTML = `
+                        <div class="article-image light-effect">
+                            <img src="${article.image}" alt="${article.title}">
+                        </div>
+                        <div class="article-content">
+                            <span class="article-category">${article.category}</span>
+                            <h3 class="article-title">${article.title}</h3>
+                            <p class="article-excerpt">${article.excerpt}</p>
+                            <div class="article-meta">
+                                <div class="article-author">
+                                    <img src="${article.authorImage}" alt="${article.author}" class="author-avatar">
+                                    <span>${article.author}</span>
+                                </div>
+                                <span>${article.date}</span>
+                            </div>
+                        </div>
+                        <div class="hover-effect" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: radial-gradient(circle at center, rgba(248, 243, 43, 0.1), transparent 70%); opacity: 0; transition: var(--transition-normal); pointer-events: none;"></div>
+                    `;
+                    
+                    articleCard.addEventListener("click", () => {
+                        this.viewArticle(article);
+                    });
+                    
+                    articlesGrid.appendChild(articleCard);
+                });
+            }
+
+            displayPhilosophers() {
+                const philosophersGrid = document.getElementById("philosophersGrid");
+                philosophersGrid.innerHTML = "";
+                
+                this.philosophers.forEach(philosopher => {
+                    const philosopherCard = document.createElement("div");
+                    philosopherCard.className = "philosopher-card reveal reveal-left card-3d floating-bridge-reverse";
+                    philosopherCard.innerHTML = `
+                        <div class="philosopher-avatar-container">
+                            <img src="${philosopher.image}" alt="${philosopher.name}" class="philosopher-avatar">
+                        </div>
+                        <h3 class="philosopher-name">${philosopher.name}</h3>
+                        <p class="philosopher-era">${philosopher.era}</p>
+                        <p class="philosopher-bio">${philosopher.bio}</p>
+                        <button class="btn btn-outline">استكشاف <i class="fas fa-search"></i></button>
+                        <div class="hover-effect" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: radial-gradient(circle at center, rgba(91, 192, 190, 0.1), transparent 70%); opacity: 0; transition: var(--transition-normal); pointer-events: none;"></div>
+                    `;
+                    
+                    philosopherCard.querySelector("button").addEventListener("click", () => {
+                        this.viewPhilosopher(philosopher);
+                    });
+                    
+                    philosophersGrid.appendChild(philosopherCard);
+                });
+            }
+
+            setupQuestions() {
+                const questions = [
+                    {
+                        id: 1,
+                        question: "ما هي الفكرة الرئيسية في فلسفة ديكارت؟",
+                        options: [
+                            { text: "أن العالم يتكون من مادة واحدة", correct: false },
+                            { text: "'أنا أفكر، إذن أنا موجود' هي الحقيقة الأساسية", correct: true },
+                            { text: "أن المعرفة تأتي من الحواس فقط", correct: false },
+                            { text: "أن الأخلاق نسبية وتختلف باختلاف الثقافات", correct: false }
+                        ],
+                        explanation: "مقولة ديكارت 'أنا أفكر، إذن أنا موجود' (Cogito, ergo sum) تعتبر حجر الزاوية في فلسفته. لقد استخدم الشك المنهجي للوصول إلى حقيقة لا يمكن الشك فيها، وهي أنه إذا كان يشك، فهو يفكر، وإذا كان يفكر، فهو موجود."
+                    }
+                ];
+
+                let currentQuestionIndex = 0;
+
+                const options = document.querySelectorAll(".option");
+                const explanation = document.querySelector(".explanation");
+                const nextQuestionBtn = document.querySelector(".next-question-btn");
+                
+                options.forEach(option => {
+                    option.addEventListener("click", function() {
+                        if (this.classList.contains("selected")) return;
+                        
+                        const isCorrect = this.getAttribute("data-correct") === "true";
+                        
+                        // إلغاء تحديد جميع الخيارات
+                        options.forEach(opt => {
+                            opt.classList.remove("selected", "correct", "incorrect");
+                        });
+                        
+                        // تحديد الخيار المختار
+                        this.classList.add("selected");
+                        
+                        if (isCorrect) {
+                            this.classList.add("correct");
+                            this.showNotification("إجابة صحيحة!", "success");
+                        } else {
+                            this.classList.add("incorrect");
+                            this.showNotification("إجابة خاطئة!", "error");
+                            
+                            // عرض الإجابة الصحيحة
+                            const correctOption = document.querySelector('.option[data-correct="true"]');
+                            correctOption.classList.add("correct");
+                        }
+                        
+                        // عرض التفسير
+                        explanation.style.display = "block";
+                        nextQuestionBtn.style.display = "inline-block";
+                    });
+                });
+            }
+
+            showNotification(message, type) {
+                const notification = document.createElement("div");
+                notification.className = `notification ${type}`;
+                notification.textContent = message;
+                
+                notification.style.position = "fixed";
+                notification.style.top = "20px";
+                notification.style.right = "20px";
+                notification.style.padding = "15px 25px";
+                notification.style.backgroundColor = type === "success" ? "var(--success-color)" : 
+                                                   type === "error" ? "var(--danger-color)" : 
+                                                   type === "info" ? "var(--info-color)" : "var(--warning-color)";
+                notification.style.color = "white";
+                notification.style.borderRadius = "var(--border-radius-md)";
+                notification.style.boxShadow = "var(--shadow-lg)";
+                notification.style.zIndex = "3000";
+                notification.style.animation = "slideInRight 0.5s ease-out forwards";
+                
+                document.body.appendChild(notification);
+                
+                setTimeout(() => {
+                    notification.style.animation = "fadeOutRight 0.5s ease-out forwards";
+                    setTimeout(() => {
+                        document.body.removeChild(notification);
+                    }, 500);
+                }, 3000);
+            }
+
+            // بيانات الفلاسفة
+            philosophers = [
+                {
+                    id: 1,
+                    name: "أفلاطون",
+                    era: "428 ق.م - 348 ق.م",
+                    school: "المثالية",
+                    bio: "فيلسوف يوناني قديم، مؤسس الأكاديمية في أثينا، يعتبر أحد أعظم الفلاسفة في التاريخ. من أشهر أعماله 'الجمهورية' و'المأدبة'.",
+                    image: "https://upload.wikimedia.org/wikipedia/commons/a/a2/Plato_Silanion_Musei_Capitolini_MC1377.jpg"
+                },
+                {
+                    id: 2,
+                    name: "أرسطو",
+                    era: "384 ق.م - 322 ق.م",
+                    school: "المشائية",
+                    bio: "تلميذ أفلاطون ومعلم الإسكندر الأكبر، أسس مدرسة الليقيوم. غطت كتاباته العديد من المجالات بما في ذلك الفيزياء والميتافيزيقا والشعر والمسرح.",
+                    image: "https://upload.wikimedia.org/wikipedia/commons/1/14/Aristotle_Altemps_Inv8575.jpg"
+                },
+                {
+                    id: 3,
+                    name: "رينيه ديكارت",
+                    era: "1596 - 1650",
+                    school: "العقلانية",
+                    bio: "فيلسوف وعالم رياضي فرنسي، يعتبر أبو الفلسفة الحديثة. أشهر مقولاته 'أنا أفكر، إذن أنا موجود'.",
+                    image: "https://upload.wikimedia.org/wikipedia/commons/7/79/Descartes.jpg"
+                },
+                {
+                    id: 4,
+                    name: "فريدريك نيتشه",
+                    era: "1844 - 1900",
+                    school: "الوجودية",
+                    bio: "فيلسوف ألماني، ناقش موت الإله وإرادة القوة والإنسان المتفوق. من أعماله 'هكذا تكلم زرادشت' و'ما وراء الخير والشر'.",
+                    image: "https://upload.wikimedia.org/wikipedia/commons/1/1b/Nietzsche187a.jpg"
+                }
+            ];
+        }
+
+        // تهيئة التطبيق عند تحميل الصفحة
+        document.addEventListener('DOMContentLoaded', function() {
+            window.philosophyPlatform = new PhilosophyPlatform();
+            
+            // تأثيرات إضافية
+            const heroTitle = document.querySelector(".hero h2");
+            heroTitle.classList.add("typewriter");
+            
+            // تأثير الطفو للبطاقات
+            setTimeout(() => {
+                const cards = document.querySelectorAll(".article-card, .philosopher-card");
+                cards.forEach((card, index) => {
+                    setTimeout(() => {
+                        card.classList.add("fade-in-up");
+                    }, index * 200);
+                });
+            }, 1000);
+            
+            // تأثير النبض لأزرار النداء إلى الإجراء
+            const ctaButtons = document.querySelectorAll(".btn-primary");
+            setInterval(() => {
+                ctaButtons.forEach(btn => {
+                    btn.classList.toggle("pulse-effect");
+                });
+            }, 3000);
+            
+            // تأثيرات التحويم على البطاقات
+            const cards = document.querySelectorAll('.article-card, .philosopher-card');
+            cards.forEach(card => {
+                const hoverEffect = card.querySelector('.hover-effect');
+                
+                card.addEventListener('mousemove', (e) => {
+                    const x = e.pageX - card.getBoundingClientRect().left;
+                    const y = e.pageY - card.getBoundingClientRect().top;
+                    
+                    hoverEffect.style.background = `radial-gradient(circle at ${x}px ${y}px, rgba(248, 243, 43, 0.2), transparent 70%)`;
+                    hoverEffect.style.opacity = '1';
+                });
+                
+                card.addEventListener('mouseleave', () => {
+                    hoverEffect.style.opacity = '0';
+                });
+            });
+            
+            // معاينة صورة المقال قبل الرفع
+            const articleImageInput = document.getElementById("article-image");
+            const imagePreview = document.getElementById("image-preview");
+            const previewImage = document.getElementById("preview-image");
+            
+            articleImageInput.addEventListener("change", function() {
+                const file = this.files[0];
+                if (file) {
+                    const reader = new FileReader();
+                    
+                    reader.onload = function(e) {
+                        previewImage.src = e.target.result;
+                        imagePreview.style.display = "block";
+                    }
+                    
+                    reader.readAsDataURL(file);
+                } else {
+                    imagePreview.style.display = "none";
+                }
+            });
+            
+            // إدارة محرر النصوص
+            const editorButtons = document.querySelectorAll(".editor-toolbar button");
+            const articleContent = document.getElementById("article-content");
+            
+            editorButtons.forEach(button => {
+                button.addEventListener("click", function(e) {
+                    e.preventDefault();
+                    const command = this.getAttribute("data-command");
+                    const value = this.getAttribute("data-value");
+                    
+                    if (command === "createLink") {
+                        const url = prompt("أدخل رابط URL:");
+                        if (url) document.execCommand(command, false, url);
+                    } else if (command === "insertImage") {
+                        const url = prompt("أدخل رابط الصورة:");
+                        if (url) document.execCommand(command, false, url);
+                    } else if (value) {
+                        document.execCommand(command, false, value);
+                    } else {
+                        document.execCommand(command, false, null);
+                    }
+                    
+                    // إضافة تأثير النشاط على الزر
+                    this.classList.add("active");
+                    setTimeout(() => {
+                        this.classList.remove("active");
+                    }, 300);
+                });
+            });
+        });
+
+        // تأثيرات Parallax للقسم البطل
+        window.addEventListener('scroll', function() {
+            const hero = document.querySelector('.hero');
+            const scrollPosition = window.pageYOffset;
+            hero.style.backgroundPositionY = `${scrollPosition * 0.5}px`;
+            
+            const floatingElements = document.querySelectorAll('.floating-element');
+            floatingElements.forEach((el, index) => {
+                el.style.transform = `translateY(${scrollPosition * 0.1 * (index + 1)}px)`;
+            });
+        });
+
+        // تأثيرات الظهور
+        function reveal() {
+            var reveals = document.querySelectorAll(".reveal");
+            
+            for (var i = 0; i < reveals.length; i++) {
+                var windowHeight = window.innerHeight;
+                var elementTop = reveals[i].getBoundingClientRect().top;
+                var elementVisible = 150;
+                
+                if (elementTop < windowHeight - elementVisible) {
+                    reveals[i].classList.add("active");
+                } else {
+                    reveals[i].classList.remove("active");
+                }
+            }
+        }
+
+        window.addEventListener("scroll", reveal);
+        reveal();
+    </script>
+</body>
+</html>
